@@ -1,54 +1,6 @@
 ---
-/**
- * Demos y casos. Las 4 demos existen como paginas propias (src/pages/demos/*),
- * asi que las 4 tarjetas enlazan su ruta real (el diseno solo linkeaba una).
- *
- * El mockup es dibujado con CSS, como en el diseno aprobado. En src/assets hay
- * capturas reales (captura-*.webp) por si mas adelante se quieren usar en vez
- * del dibujo.
- */
-const demos = [
-  {
-    rubro: 'Salud animal',
-    nombre: 'Clínica veterinaria',
-    resuelve: 'el cliente reserva sin llamar y encuentra la guardia de urgencias en un toque.',
-    href: '/demos/veterinaria',
-    panel: '#fbf4ec',
-    accent: '#e9875a',
-    sheet: '#f6e2d3',
-    line: '#e5dcd3',
-  },
-  {
-    rubro: 'Salud',
-    nombre: 'Consultorio dental',
-    resuelve: 'transmite confianza a pacientes con miedo y llena la agenda con turnos online.',
-    href: '/demos/dental',
-    panel: '#eef5f6',
-    accent: '#2e8c95',
-    sheet: '#d6ebed',
-    line: '#dde6e7',
-  },
-  {
-    rubro: 'Legal',
-    nombre: 'Estudio jurídico',
-    resuelve: 'áreas de práctica claras y consulta confidencial sin hacer scroll.',
-    href: '/demos/juridico',
-    panel: '#f1f0ee',
-    accent: '#8a6a3b',
-    sheet: '#e4e2de',
-    line: '#e2e0dc',
-  },
-  {
-    rubro: 'Salud y bienestar',
-    nombre: 'Centro de fisioterapia',
-    resuelve: 'el paciente busca por dolencia y reserva la evaluación directo.',
-    href: '/demos/fisioterapia',
-    panel: '#edf0f7',
-    accent: '#e8742c',
-    sheet: '#d9dfee',
-    line: '#dfe3ec',
-  },
-];
+import { Image } from 'astro:assets';
+import { demos } from '../../data/demos';
 ---
 
 <section id="demos" class="demos">
@@ -57,8 +9,8 @@ const demos = [
       <p class="kicker">Demos y casos</p>
       <h2 class="t-h2">Mirá cómo puede quedar tu negocio</h2>
       <p class="t-lead">
-        Cada demo resuelve un problema concreto del rubro. Abrilos desde el celular: así los van
-        a ver tus clientes.
+        Cada demo resuelve un problema concreto del rubro. Abrilas desde el celular: así las van a
+        ver tus clientes.
       </p>
     </div>
 
@@ -66,29 +18,32 @@ const demos = [
       {
         demos.map((d) => (
           <article class="demo">
-            <div class="demo__mock" style={`background:${d.panel}`}>
-              <div class="demo__phone">
-                <span class="demo__bar" style={`width:50%;background:${d.accent}`} />
-                <span class="demo__hero" style={`background:${d.sheet}`} />
-                <span class="demo__bar demo__bar--thin" style={`width:80%;background:${d.line}`} />
-                <span class="demo__bar demo__bar--thin" style={`width:60%;background:${d.line}`} />
-                <span class="demo__btn" style={`background:${d.accent}`} />
-              </div>
+            <div class="demo__shot">
+              <Image
+                src={d.src}
+                alt={d.alt}
+                widths={[400, 640, 960, 1200]}
+                sizes="(max-width: 860px) calc(100vw - 38px), 568px"
+                loading="lazy"
+              />
             </div>
-            <p class="kicker demo__rubro">{d.rubro}</p>
-            <h3 class="demo__title">{d.nombre}</h3>
-            <p class="demo__text">
-              <span class="demo__text-label">Resuelve:</span> {d.resuelve}
-            </p>
-            <a
-              class="demo__link"
-              href={d.href}
-              target="_blank"
-              rel="noopener"
-              aria-label={`Ver demo en vivo de ${d.nombre} (se abre en una pestaña nueva)`}
-            >
-              Ver demo en vivo →
-            </a>
+            <div class="demo__body">
+              <p class="kicker demo__rubro">{d.rubro}</p>
+              <h3 class="demo__title">{d.nombre}</h3>
+              <p class="demo__text">
+                <strong>Resuelve:</strong> {d.resuelve}
+              </p>
+              {/* El ::after del link cubre la tarjeta entera: la captura tambien es clickeable. */}
+              <a
+                class="demo__link"
+                href={d.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Ver demo en vivo → ${d.nombre} (se abre en una pestaña nueva)`}
+              >
+                Ver demo en vivo →
+              </a>
+            </div>
           </article>
         ))
       }
@@ -119,113 +74,92 @@ const demos = [
 
   .demos__grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 
   .demo {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--r-card);
-    padding: 20px;
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    transition: transform var(--t), border-color var(--t);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    transition: border-color var(--t);
   }
 
   .demo:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-violet-hover);
+    border-color: var(--violet);
   }
 
-  .demo__mock {
-    height: 220px;
-    border-radius: var(--r-mock);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    overflow: hidden;
+  .demo__shot {
+    border-bottom: 1px solid var(--border);
   }
 
-  .demo__phone {
-    width: 120px;
-    height: 200px;
-    border-radius: 18px 18px 0 0;
-    background: #fff;
-    border: 6px solid #1b1730;
-    border-bottom: none;
+  .demo__shot img {
+    width: 100%;
+    height: auto;
+    /* Apenas mas bajo que 16/10: recorta el borde de la seccion siguiente. */
+    aspect-ratio: 1440 / 868;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .demo__body {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 10px;
-  }
-
-  .demo__bar {
-    height: 10px;
-    border-radius: 4px;
-  }
-
-  .demo__bar--thin {
-    height: 8px;
-  }
-
-  .demo__hero {
-    height: 48px;
-    border-radius: 6px;
-  }
-
-  .demo__btn {
-    height: 22px;
-    width: 70%;
-    border-radius: 6px;
-    margin-top: auto;
+    gap: 8px;
+    padding: 22px 24px 14px;
   }
 
   .demo__rubro {
     font-size: var(--fs-xs);
-    letter-spacing: 0.06em;
   }
 
   .demo__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: var(--fs-xl);
-    margin: 0;
+    font-size: 22px;
   }
 
   .demo__text {
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-    color: var(--text-dim);
-    margin: 0;
+    font-size: var(--fs-md);
+    line-height: 1.55;
+    color: var(--text-soft);
   }
 
-  .demo__text-label {
+  .demo__text strong {
     color: var(--text);
     font-weight: 600;
   }
 
   .demo__link {
+    align-self: flex-start;
     margin-top: auto;
-    font-weight: 600;
-    font-size: var(--fs-md);
-    color: var(--lavender);
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+    font-weight: 600;
+    font-size: var(--fs-md);
+    color: var(--lavender);
+  }
+
+  .demo__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
   }
 
   @media (max-width: 1024px) {
-    .demos__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
     .demos {
       padding: 72px 0;
     }
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 860px) {
     .demos__grid {
       grid-template-columns: 1fr;
     }

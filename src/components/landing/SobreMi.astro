@@ -1,37 +1,22 @@
 ---
-/**
- * Sobre mi.
- *
- * El recuadro de la foto es un placeholder de MARCA a proposito (pico + nombre),
- * no un cartel "[FOTO]" crudo: queda prolijo en produccion hasta que Bruno pase
- * su retrato real. Para ponerlo: guardar `src/assets/bruno.jpg` (vertical 4/5),
- * importar con astro:assets y reemplazar el <div class="sobre__photo">.
- *
- * El testimonio NO se muestra todavia: no hay uno real y el brief pide no
- * inventarlo. Cuando haya, agregar un bloque bajo el texto (ver pendientes).
- */
-import Chevron from '../icons/Chevron.astro';
+/** Sobre mi: solo texto, sin foto. Titulo a la izquierda, historia a la derecha. */
 import { sobreMi } from '../../data/landing';
 ---
 
 <section id="sobre-mi" class="sobre">
   <div class="sobre__inner container">
-    <div class="sobre__photo" aria-hidden="true">
-      <span class="sobre__peak">
-        <Chevron size={56} color="#9A93E8" width={3} double />
-      </span>
-      <span class="sobre__photo-name">Bruno · Vértice</span>
+    <div class="sobre__head">
+      <p class="kicker">Quién está detrás</p>
+      <h2 class="t-h2">Hola, soy Bruno</h2>
     </div>
 
     <div class="sobre__copy">
-      <p class="kicker">Quién está detrás</p>
-      <h2 class="t-h2">Hola, soy Bruno</h2>
-      <p class="sobre__p">
+      <p>
         Trabajo en administración y análisis de datos en el sector empresarial uruguayo. Esa
         experiencia me enseñó qué necesitan los negocios: soluciones que funcionen, fáciles de usar
         y que ahorren tiempo real.
       </p>
-      <p class="sobre__p">
+      <p>
         Con Vértice llevo esas herramientas a comercios y profesionales. Cada proyecto lo trabajo
         yo, de principio a fin: hablás siempre conmigo.
       </p>
@@ -49,75 +34,44 @@ import { sobreMi } from '../../data/landing';
 
   .sobre__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: 48px;
-    align-items: center;
+    align-items: start;
   }
 
-  .sobre__photo {
-    aspect-ratio: 4 / 5;
-    max-width: 440px;
-    width: 100%;
-    justify-self: center;
-    border-radius: var(--r-block);
-    background: var(--surface-raised);
-    border: 1px solid var(--border-strong);
+  .sobre__head {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-  }
-
-  .sobre__peak {
-    display: inline-flex;
-    opacity: 0.85;
-  }
-
-  .sobre__photo-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-md);
-    letter-spacing: 1px;
-    color: var(--text-muted);
+    gap: 14px;
   }
 
   .sobre__copy {
     display: flex;
     flex-direction: column;
     gap: 18px;
-  }
-
-  .sobre__p {
     font-size: var(--fs-lg);
     line-height: 1.65;
-    color: var(--text-dim);
-    margin: 0;
+    color: var(--text-soft);
   }
 
   .sobre__chips {
     list-style: none;
-    margin: 4px 0 0;
+    margin: 6px 0 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    font-size: var(--fs-sm);
-    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   @media (max-width: 1024px) {
-    .sobre__inner {
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
     .sobre {
       padding: 72px 0;
     }
-    /* Apilado, un recuadro 4/5 sin foto es media pantalla de vacio. Sacar
-       esta regla cuando este el retrato real. */
-    .sobre__photo {
-      display: none;
+    .sobre__inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
   }
 </style>
