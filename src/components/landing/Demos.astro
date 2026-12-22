@@ -18,14 +18,16 @@ import { demos } from '../../data/demos';
       {
         demos.map((d) => (
           <article class="demo">
-            <div class="demo__shot">
-              <Image
-                src={d.src}
-                alt={d.alt}
-                widths={[400, 640, 960, 1200]}
-                sizes="(max-width: 860px) calc(100vw - 38px), 568px"
-                loading="lazy"
-              />
+            <div class="demo__stage" style={`background:${d.panel}`}>
+              <div class="demo__phone">
+                <Image
+                  src={d.src}
+                  alt={d.alt}
+                  widths={[180, 360, 540]}
+                  sizes="176px"
+                  loading="lazy"
+                />
+              </div>
             </div>
             <div class="demo__body">
               <p class="kicker demo__rubro">{d.rubro}</p>
@@ -74,8 +76,8 @@ import { demos } from '../../data/demos';
 
   .demos__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
   }
 
   .demo {
@@ -93,17 +95,32 @@ import { demos } from '../../data/demos';
     border-color: var(--violet);
   }
 
-  .demo__shot {
-    border-bottom: 1px solid var(--border);
+  .demo__stage {
+    height: 320px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
   }
 
-  .demo__shot img {
+  /* El celular se corta contra el borde de abajo, como en el diseno. */
+  .demo__phone {
+    width: 188px;
+    height: 292px;
+    border: 6px solid #1b1730;
+    border-bottom: none;
+    border-radius: 26px 26px 0 0;
+    overflow: hidden;
+    background: #1b1730;
+    box-shadow: 0 18px 40px -12px rgba(13, 11, 26, 0.45);
+  }
+
+  .demo__phone img {
     width: 100%;
-    height: auto;
-    /* Apenas mas bajo que 16/10: recorta el borde de la seccion siguiente. */
-    aspect-ratio: 1440 / 868;
+    height: 100%;
     object-fit: cover;
     object-position: top;
+    border-radius: 20px 20px 0 0;
   }
 
   .demo__body {
@@ -111,7 +128,7 @@ import { demos } from '../../data/demos';
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 22px 24px 14px;
+    padding: 20px 20px 12px;
   }
 
   .demo__rubro {
@@ -121,7 +138,7 @@ import { demos } from '../../data/demos';
   .demo__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .demo__text {
@@ -157,9 +174,12 @@ import { demos } from '../../data/demos';
     .demos {
       padding: 72px 0;
     }
+    .demos__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 560px) {
     .demos__grid {
       grid-template-columns: 1fr;
     }
