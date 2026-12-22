@@ -1,0 +1,157 @@
+---
+import { faqs } from '../../data/landing';
+---
+
+<section id="faq" class="faq">
+  <div class="faq__inner container">
+    <h2 class="t-h2">Preguntas frecuentes</h2>
+
+    <div class="faq__list">
+      {
+        faqs.map((f, i) => (
+          <div class="faq__item">
+            <button
+              type="button"
+              class="faq__q"
+              id={`faq-q-${i}`}
+              aria-expanded={i === 0 ? 'true' : 'false'}
+              aria-controls={`faq-a-${i}`}
+            >
+              <span>{f.q}</span>
+              <span class="faq__icon" aria-hidden="true" />
+            </button>
+            <div class="faq__a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} hidden={i !== 0}>
+              <p>{f.a}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 96px 0;
+  }
+
+  .faq__inner {
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq__item {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-inner);
+  }
+
+  .faq__q {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    text-align: left;
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    min-height: 56px;
+  }
+
+  .faq__icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    background: var(--violet-light);
+    border-radius: 2px;
+  }
+
+  .faq__icon::before {
+    top: 8px;
+    left: 0;
+    width: 18px;
+    height: 2px;
+  }
+
+  .faq__icon::after {
+    left: 8px;
+    top: 0;
+    width: 2px;
+    height: 18px;
+    transition: transform var(--t), opacity var(--t);
+  }
+
+  /* Abierto: la barra vertical desaparece y queda el "−". */
+  .faq__q[aria-expanded='true'] .faq__icon::after {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+
+  .faq__a {
+    padding: 0 22px 20px;
+    font-size: var(--fs-md);
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  .faq__a[hidden] {
+    display: none;
+  }
+
+  .faq__a p {
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq__icon::after {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .faq {
+      padding: 72px 0;
+    }
+  }
+</style>
+
+<script>
+  function initFaq(): void {
+    const items = document.querySelectorAll<HTMLButtonElement>('.faq__q');
+    items.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        const abierto = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!abierto));
+        if (panel) panel.hidden = abierto;
+      });
+    });
+  }
+
+  initFaq();
+</script>

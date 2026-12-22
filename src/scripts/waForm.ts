@@ -23,8 +23,13 @@ export function initWaForm(): void {
     const tituloOk = titulo?.textContent?.trim() ?? '';
     const textoOk = texto?.textContent?.trim() ?? '';
 
+    const honeypot = form.querySelector<HTMLInputElement>('[data-wa-hp]');
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+
+      // Honeypot: si viene con texto, lo lleno un bot. Se corta sin hacer nada.
+      if (honeypot && honeypot.value.trim() !== '') return;
 
       const partes: string[] = [form.dataset.waIntro || 'Hola, te escribo desde la web.'];
 

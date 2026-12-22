@@ -1,202 +1,108 @@
 ---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/inter';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/tokens.css';
 import '../styles/landing.css';
 
-import Auroras from '../components/landing/Auroras.astro';
 import Nav from '../components/landing/Nav.astro';
 import Hero from '../components/landing/Hero.astro';
 import RubrosStrip from '../components/landing/RubrosStrip.astro';
-import ChevronDivider from '../components/landing/ChevronDivider.astro';
-import ServicioEstrella from '../components/landing/ServicioEstrella.astro';
-import ServiciosSecundarios from '../components/landing/ServiciosSecundarios.astro';
-import Packs from '../components/landing/Packs.astro';
+import AgenteChat from '../components/landing/AgenteChat.astro';
 import Demos from '../components/landing/Demos.astro';
-import Testimonios from '../components/landing/Testimonios.astro';
-import SobreMi from '../components/landing/SobreMi.astro';
+import Precios from '../components/landing/Precios.astro';
 import Pasos from '../components/landing/Pasos.astro';
+import SobreMi from '../components/landing/SobreMi.astro';
+import Faq from '../components/landing/Faq.astro';
 import Contacto from '../components/landing/Contacto.astro';
 import Footer from '../components/landing/Footer.astro';
-import ServiceModal from '../components/landing/ServiceModal.astro';
-import PacksVisor from '../components/landing/PacksVisor.astro';
 import WhatsAppFab from '../components/landing/WhatsAppFab.astro';
-import { mostrarTestimonios } from '../data/landing';
 
-const fonts =
-  'https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap';
+import { SITE_NAME, SITE_URL, WHATSAPP_NUMBER } from '../config/site';
+import { landing, suscripciones, combo } from '../data/precios';
+
+const title =
+  'Vértice · Sitios web, turnos online y WhatsApp automático para negocios de Uruguay';
+const description =
+  'Sitios web, turnos online y atención automática por WhatsApp para comercios y profesionales de Uruguay. Precio fijo y entrega en 7 días.';
+
+/*
+ * Datos estructurados. Los precios salen de data/precios.ts, asi que no se
+ * desactualizan. Cuando Vertice tenga redes, agregar aca `sameAs: [urls]`.
+ */
+const monto = (usd: string) => usd.replace(/[^\d.]/g, '');
+const oferta = (name: string, usd: string, mensual: boolean) => ({
+  '@type': 'Offer',
+  itemOffered: { '@type': 'Service', name },
+  price: monto(usd),
+  priceCurrency: 'USD',
+  ...(mensual && {
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: monto(usd),
+      priceCurrency: 'USD',
+      unitCode: 'MON',
+    },
+  }),
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#negocio`,
+  name: SITE_NAME,
+  description,
+  url: SITE_URL,
+  image: `${SITE_URL}/og-image.png`,
+  logo: `${SITE_URL}/assets/vertice-perfil.png`,
+  telephone: `+${WHATSAPP_NUMBER}`,
+  priceRange: 'USD 20 - USD 300',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Melo',
+    addressRegion: 'Cerro Largo',
+    addressCountry: 'UY',
+  },
+  areaServed: { '@type': 'Country', name: 'Uruguay' },
+  makesOffer: [
+    oferta(landing.nombre, landing.usd, false),
+    ...suscripciones.map((p) => oferta(p.nombre, p.usd, true)),
+    ...combo.variantes.map((v) => oferta(v.nombre, v.usd, true)),
+  ],
+};
 ---
 
-<BaseLayout
-  title="Vértice — Que tu negocio se vea profesional y funcione mejor"
-  description="Sitios web profesionales y planillas de gestión a medida para comercios y profesionales de Uruguay. Precio fijo, entrega en 7 días y el sitio queda tuyo."
-  fonts={fonts}
->
-  {/*
-    Barra de progreso de lectura. Va FUERA de `.page` a proposito: `.page`
-    tiene `overflow-x: clip` y los navegadores no coinciden en si eso recorta
-    o no a un hijo `position: fixed`. Aca arriba no hay ambiguedad.
-  */}
-  <div class="progress" aria-hidden="true"></div>
-
-  <div class="page">
-    <Auroras />
-
-    <div class="page__content">
-      <Nav />
-      <Hero />
-      <RubrosStrip />
-
-      <ChevronDivider />
-
-      <section class="band">
-        <div id="servicios" class="container svc-section">
-          <div class="reveal sec-mark svc-section__mark">
-            <span class="sec-mark__title">Servicios</span>
-            <span class="sec-mark__rule"></span>
-            <span class="sec-mark__note">Pago único · mantenimiento opcional aparte</span>
-          </div>
-
-          <ServicioEstrella />
-          <ServiciosSecundarios />
-        </div>
-      </section>
-
-      <Demos />
-
-      {/*
-        Los packs van despues de las demos, en su propia franja.
-
-        Son planillas de Excel, no sitios web: pegados abajo de Servicios se
-        leian como "otra cosa que hace una pagina". Ahora las demos quedan
-        contra los servicios que efectivamente muestran (01-03 son sitios), y
-        las planillas arrancan su propio bloque, con el ejemplo de BB Studio
-        adentro.
-
-        La numeracion sigue corriendo 01→05 hacia abajo, asi que el salto de
-        seccion no la interrumpe.
-      */}
-      <ChevronDivider />
-
-      <section class="band">
-        <div id="packs" class="container svc-section">
-          <Packs />
-        </div>
-      </section>
-
-      {/* Apagada hasta tener testimonios reales. Ver `mostrarTestimonios`. */}
-      {mostrarTestimonios && <Testimonios />}
-      <SobreMi />
-      <Pasos />
-      <Contacto />
-      <Footer />
-    </div>
-  </div>
-
-  <ServiceModal />
-  <PacksVisor />
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <Nav />
+  <main>
+    <Hero />
+    <RubrosStrip />
+    <AgenteChat />
+    <Demos />
+    <Precios />
+    <Pasos />
+    <SobreMi />
+    <Faq />
+    <Contacto />
+  </main>
+  <Footer />
   <WhatsAppFab />
 </BaseLayout>
 
-<style>
-  .page {
-    position: relative;
-    /*
-     * Los glows y las auroras sobresalen a proposito unos px del ancho de la
-     * pagina. `clip` los recorta sin crear un contenedor de scroll, asi que no
-     * aparece scroll horizontal y el nav sticky sigue funcionando (con
-     * `overflow:hidden` se rompe).
-     */
-    overflow-x: clip;
-  }
-
-  .page__content {
-    position: relative;
-    z-index: 1;
-  }
-
-  .svc-section {
-    padding-top: 74px;
-    padding-bottom: 74px;
-  }
-
-  .svc-section__mark {
-    margin-bottom: 46px;
-  }
-
-  /*
-   * Progreso de lectura, sin una linea de JS: la animacion la maneja el
-   * scroll del documento (`animation-timeline`), asi que corre en el
-   * compositor. Un listener de scroll haciendo lo mismo compite con el hilo
-   * principal y en celular se ve a los saltos.
-   *
-   * Arranca en scaleX(0), asi que en un navegador sin soporte simplemente no
-   * se ve: no hay barra a medias ni una linea violeta fija arriba.
-   */
-  .progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    z-index: 60; /* el nav sticky de mobile usa 50 */
-    background: linear-gradient(90deg, var(--violet), var(--violet-light));
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    pointer-events: none;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .progress {
-        animation-name: progressGrow;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root block);
-      }
-    }
-  }
-
-  @keyframes progressGrow {
-    to {
-      transform: scaleX(1);
-    }
-  }
-</style>
-
 <script>
-  import { initReveal } from '../scripts/reveal';
   import { initLogoDraw } from '../scripts/logoDraw';
-  import { initServiceModal } from '../scripts/serviceModal';
-  import { initPacksGaleria } from '../scripts/packsGaleria';
+  import { initNavMenu } from '../scripts/navMenu';
   import { initWaForm } from '../scripts/waForm';
   import { initWhatsAppFab } from '../scripts/whatsappFab';
-  import { initNavMenu } from '../scripts/navMenu';
 
-  initReveal('.reveal');
   initLogoDraw();
-  initServiceModal();
-  initPacksGaleria();
+  initNavMenu();
   initWaForm();
   initWhatsAppFab();
-  initNavMenu();
-
-  // Fondo blureado del nav al scrollear. La clase solo tiene efecto <=860px.
-  const nav = document.getElementById('nav');
-  if (nav) {
-    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
 
   /*
-   * Las demos abren en pestaña nueva para no perder la landing... pero solo en
-   * escritorio. En pantallas tactiles la pestaña nueva es peor: el boton atras
-   * queda sin historial y el visitante queda varado en la demo. En la misma
-   * pestaña, atras lo devuelve aca.
-   *
-   * `hover:none` + `pointer:coarse` es la consulta de "dispositivo solo tactil".
-   * Con `pointer:coarse` solo, una notebook con pantalla tactil caia del lado
-   * del celular aunque la persona estuviera usando el mouse.
+   * Las demos abren en pestaña nueva solo en escritorio. En un dispositivo
+   * solo tactil la pestaña nueva deja el boton atras sin historial.
    */
   if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
     document

@@ -1,287 +1,231 @@
 ---
-import { Image } from 'astro:assets';
-import Chevron from '../icons/Chevron.astro';
-import Arrow from '../icons/Arrow.astro';
-import BrowserMock from '../BrowserMock.astro';
-import { demoMain, demosRest } from '../../data/demos';
+/**
+ * Demos y casos. Las 4 demos existen como paginas propias (src/pages/demos/*),
+ * asi que las 4 tarjetas enlazan su ruta real (el diseno solo linkeaba una).
+ *
+ * El mockup es dibujado con CSS, como en el diseno aprobado. En src/assets hay
+ * capturas reales (captura-*.webp) por si mas adelante se quieren usar en vez
+ * del dibujo.
+ */
+const demos = [
+  {
+    rubro: 'Salud animal',
+    nombre: 'Clínica veterinaria',
+    resuelve: 'el cliente reserva sin llamar y encuentra la guardia de urgencias en un toque.',
+    href: '/demos/veterinaria',
+    panel: '#fbf4ec',
+    accent: '#e9875a',
+    sheet: '#f6e2d3',
+    line: '#e5dcd3',
+  },
+  {
+    rubro: 'Salud',
+    nombre: 'Consultorio dental',
+    resuelve: 'transmite confianza a pacientes con miedo y llena la agenda con turnos online.',
+    href: '/demos/dental',
+    panel: '#eef5f6',
+    accent: '#2e8c95',
+    sheet: '#d6ebed',
+    line: '#dde6e7',
+  },
+  {
+    rubro: 'Legal',
+    nombre: 'Estudio jurídico',
+    resuelve: 'áreas de práctica claras y consulta confidencial sin hacer scroll.',
+    href: '/demos/juridico',
+    panel: '#f1f0ee',
+    accent: '#8a6a3b',
+    sheet: '#e4e2de',
+    line: '#e2e0dc',
+  },
+  {
+    rubro: 'Salud y bienestar',
+    nombre: 'Centro de fisioterapia',
+    resuelve: 'el paciente busca por dolencia y reserva la evaluación directo.',
+    href: '/demos/fisioterapia',
+    panel: '#edf0f7',
+    accent: '#e8742c',
+    sheet: '#d9dfee',
+    line: '#dfe3ec',
+  },
+];
 ---
 
-<section id="casos" class="demos container">
-  <div class="reveal demos__head">
-    <p class="eyebrow">
-      <Chevron size={16} />
-      Demos &amp; casos
-    </p>
-    <h2 class="t-h2 demos__title">Mirá cómo puede quedar tu negocio</h2>
-  </div>
-
-  <div class="demos__feat">
-    <div class="reveal reveal--left">
-      <p class="demos__live">
-        <span class="demos__live-dot"></span>
-        EN VIVO
+<section id="demos" class="demos">
+  <div class="demos__inner container">
+    <div class="demos__head">
+      <p class="kicker">Demos y casos</p>
+      <h2 class="t-h2">Mirá cómo puede quedar tu negocio</h2>
+      <p class="t-lead">
+        Cada demo resuelve un problema concreto del rubro. Abrilos desde el celular: así los van
+        a ver tus clientes.
       </p>
-      <p class="demos__rubro">{demoMain.rubro}</p>
-      <h3 class="t-h3 demos__feat-title">{demoMain.title}</h3>
-      <p class="demos__feat-desc">{demoMain.desc}</p>
-      <a
-        class="btn btn--soft btn--wide"
-        href={demoMain.link}
-        target="_blank"
-        rel="noopener"
-        aria-label={`Ver la demo de ${demoMain.title} (se abre en una pestaña nueva)`}
-      >
-        Ver esta demo
-        <Arrow size={16} color="#B98CFF" />
-      </a>
     </div>
 
-    <div class="reveal reveal--right demos__visual">
-      <div class="demos__glow" aria-hidden="true"></div>
-      <BrowserMock
-        src={demoMain.src}
-        alt={demoMain.alt}
-        url={demoMain.url}
-        dot={10}
-        rotate
-        widths={[420, 640, 900, 1180]}
-        sizes="(max-width: 1024px) 100vw, 620px"
-      />
+    <div class="demos__grid">
+      {
+        demos.map((d) => (
+          <article class="demo">
+            <div class="demo__mock" style={`background:${d.panel}`}>
+              <div class="demo__phone">
+                <span class="demo__bar" style={`width:50%;background:${d.accent}`} />
+                <span class="demo__hero" style={`background:${d.sheet}`} />
+                <span class="demo__bar demo__bar--thin" style={`width:80%;background:${d.line}`} />
+                <span class="demo__bar demo__bar--thin" style={`width:60%;background:${d.line}`} />
+                <span class="demo__btn" style={`background:${d.accent}`} />
+              </div>
+            </div>
+            <p class="kicker demo__rubro">{d.rubro}</p>
+            <h3 class="demo__title">{d.nombre}</h3>
+            <p class="demo__text">
+              <span class="demo__text-label">Resuelve:</span> {d.resuelve}
+            </p>
+            <a
+              class="demo__link"
+              href={d.href}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Ver demo en vivo de ${d.nombre} (se abre en una pestaña nueva)`}
+            >
+              Ver demo en vivo →
+            </a>
+          </article>
+        ))
+      }
     </div>
-  </div>
-
-  <div class="reveal sec-mark demos__mark">
-    <span class="sec-mark__title sec-mark__title--sub">Otros rubros</span>
-    <span class="sec-mark__rule sec-mark__rule--neutral"></span>
-  </div>
-
-  <div class="demos__grid">
-    {
-      demosRest.map((d, i) => (
-        <a
-          class="reveal dcard"
-          style={`--rv-i:${Math.min(i, 4)}`}
-          href={d.link}
-          target="_blank"
-          rel="noopener"
-          aria-label={`Ver la demo de ${d.title} (se abre en una pestaña nueva)`}
-        >
-          <Image
-            src={d.src}
-            alt={d.alt}
-            widths={[380, 560, 760]}
-            sizes="(max-width: 860px) 100vw, 360px"
-            class="dcard__img"
-          />
-          <div class="dcard__body">
-            <p class="dcard__rubro">{d.rubro}</p>
-            <h3 class="dcard__title">{d.title}</h3>
-            <span class="dcard__link">
-              Ver en vivo
-              <Arrow size={14} width={2.6} />
-            </span>
-          </div>
-        </a>
-      ))
-    }
   </div>
 </section>
 
 <style>
   .demos {
-    padding-top: 80px;
-    padding-bottom: 40px;
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 96px 0;
+  }
+
+  .demos__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
   }
 
   .demos__head {
-    margin-bottom: 48px;
-  }
-
-  .demos__title {
-    max-width: 620px;
-  }
-
-  .demos__feat {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 44px;
-    align-items: center;
-    margin-bottom: 56px;
-  }
-
-  .demos__live {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(91, 227, 167, 0.13);
-    border: 1px solid rgba(91, 227, 167, 0.3);
-    color: var(--green);
-    padding: 6px 13px;
-    border-radius: var(--r-pill);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    margin-bottom: 20px;
-  }
-
-  .demos__live-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-  }
-
-  .demos__rubro {
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-  }
-
-  .demos__feat-title {
-    margin-bottom: 16px;
-  }
-
-  .demos__feat-desc {
-    font-size: var(--fs-base);
-    line-height: 1.65;
-    color: var(--text-dim);
-    margin-bottom: 28px;
-    max-width: 440px;
-    text-wrap: pretty;
-  }
-
-  .demos__visual {
-    position: relative;
-  }
-
-  .demos__glow {
-    position: absolute;
-    inset: -40px;
-    background: radial-gradient(circle at 60% 40%, rgba(124, 92, 255, 0.34), transparent 62%);
-    filter: blur(30px);
-    pointer-events: none;
-  }
-
-  .demos__mark {
-    gap: 16px;
-    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 680px;
   }
 
   .demos__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  .dcard {
+  .demo {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-card);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform var(--t), border-color var(--t);
+  }
+
+  .demo:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-violet-hover);
+  }
+
+  .demo__mock {
+    height: 220px;
     border-radius: var(--r-mock);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
     overflow: hidden;
-    transition:
-      transform 0.2s ease,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
   }
 
-  .dcard:hover {
-    color: inherit;
-    border-color: var(--border-violet-mid);
-    transform: translateY(-5px);
-    box-shadow: 0 26px 54px -26px rgba(124, 92, 255, 0.55);
+  .demo__phone {
+    width: 120px;
+    height: 200px;
+    border-radius: 18px 18px 0 0;
+    background: #fff;
+    border: 6px solid #1b1730;
+    border-bottom: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
   }
 
-  /*
-   * 16/10 y no el 16/11 del prototipo: las capturas se toman a 1440x900, o sea
-   * 16/10 exacto, asi que con 16/11 el `cover` recortaba los costados y partia
-   * el titular del hero de cada demo (se notaba sobre todo en Kinesis). Con
-   * 16/10 calzan justo y se ve la captura entera.
-   */
-  .dcard__img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16/10;
-    object-fit: cover;
-    object-position: top;
+  .demo__bar {
+    height: 10px;
+    border-radius: 4px;
   }
 
-  .dcard__body {
-    padding: 18px 20px;
+  .demo__bar--thin {
+    height: 8px;
   }
 
-  .dcard__rubro {
-    font-size: var(--fs-2xs);
-    font-weight: 600;
-    letter-spacing: 1.1px;
-    text-transform: uppercase;
-    color: var(--text-faint);
-    margin-bottom: 6px;
+  .demo__hero {
+    height: 48px;
+    border-radius: 6px;
   }
 
-  .dcard__title {
+  .demo__btn {
+    height: 22px;
+    width: 70%;
+    border-radius: 6px;
+    margin-top: auto;
+  }
+
+  .demo__rubro {
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+  }
+
+  .demo__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: var(--fs-lg);
-    margin-bottom: 10px;
+    font-size: var(--fs-xl);
+    margin: 0;
   }
 
-  .dcard__link {
+  .demo__text {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .demo__text-label {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .demo__link {
+    margin-top: auto;
+    font-weight: 600;
+    font-size: var(--fs-md);
+    color: var(--lavender);
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--violet-light);
-  }
-
-  .dcard:hover .dcard__link {
-    color: var(--lavender-hover);
-  }
-
-  /*
-   * Las capturas se asientan mientras cruzan la pantalla: entran apenas
-   * agrandadas y llegan a su tamano real. A diferencia del reveal, que pasa
-   * una sola vez, esto acompana todo el recorrido — que es lo que hace que en
-   * celular, donde las tarjetas pasan de a una, la pagina se sienta viva.
-   *
-   * `view()` mide el recorrido del propio elemento por el viewport, no el
-   * scroll del documento: no hace falta calcular offsets ni escuchar scroll.
-   * El recorte lo pone el `overflow: hidden` de `.dcard` y de `.mock`.
-   */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .dcard__img,
-      .demos__visual :global(.mock__img) {
-        animation-name: settle;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 45%;
-      }
-    }
-  }
-
-  @keyframes settle {
-    from {
-      transform: scale(1.06);
-    }
-    to {
-      transform: scale(1);
-    }
   }
 
   @media (max-width: 1024px) {
-    .demos__feat {
-      grid-template-columns: 1fr;
-      gap: 34px;
+    .demos__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .demos {
+      padding: 72px 0;
     }
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 560px) {
     .demos__grid {
       grid-template-columns: 1fr;
     }

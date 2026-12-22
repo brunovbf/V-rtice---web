@@ -1,122 +1,93 @@
 ---
-import Chevron from '../icons/Chevron.astro';
-import { WHATSAPP_DISPLAY, SITE_LOCATION, wa } from '../../config/site';
-
-const year = new Date().getFullYear();
-const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
+import { wa, WHATSAPP_DISPLAY, SITE_LOCATION } from '../../config/site';
 ---
 
-<footer class="foot">
-  <div class="container foot__top">
-    <div class="foot__brand">
-      <div class="foot__logo-row">
-        <span class="foot__logo">
-          <Chevron size={19} color="#0D0B1A" width={4} double />
-        </span>
-        <span class="foot__name">Vértice</span>
-      </div>
-      <p class="foot__desc">
-        Sitios web profesionales y planillas de gestión a medida para comercios y profesionales de
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__brand">
+      <span class="footer__name">Vértice</span>
+      <p class="footer__tag">
+        Sitios web, turnos online y atención por WhatsApp para comercios y profesionales de
         Uruguay.
       </p>
     </div>
 
-    <div class="foot__cols">
-      <div class="foot__col">
-        <p class="foot__col-title">Vértice</p>
-        <a href="#servicios">Servicios</a>
-        <a href="#casos">Demos</a>
-        <a href="#contacto">Contacto</a>
-      </div>
-      <div class="foot__col">
-        <p class="foot__col-title">Contacto</p>
-        <a href={waLink}>{WHATSAPP_DISPLAY}</a>
-        <a href={waLink}>WhatsApp</a>
-        <span>{SITE_LOCATION}</span>
-      </div>
+    <div class="footer__col">
+      <span class="footer__col-title">Contacto</span>
+      <a href={wa('Hola Bruno, te escribo desde la web')}>WhatsApp {WHATSAPP_DISPLAY}</a>
+      <span>{SITE_LOCATION}</span>
     </div>
-  </div>
 
-  <p class="container foot__legal">© {year} Vértice. Todos los derechos reservados.</p>
+    <div class="footer__col">
+      <span class="footer__col-title">Secciones</span>
+      <a href="#demos">Demos</a>
+      <a href="#precios">Precios</a>
+      <a href="#faq">Preguntas</a>
+    </div>
+
+    <div class="footer__bottom">© 2026 Vértice. Todos los derechos reservados.</div>
+  </div>
 </footer>
 
 <style>
-  .foot {
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
-    margin-top: 20px;
+  .footer {
+    border-top: 1px solid var(--border-soft);
+    padding: 40px 0 96px;
   }
 
-  .foot__top {
-    padding-top: 44px;
-    padding-bottom: 40px;
+  .footer__inner {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 30px;
     flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
   }
 
-  .foot__brand {
-    max-width: 300px;
-  }
-
-  .foot__logo-row {
+  .footer__brand {
     display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-bottom: 14px;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 360px;
   }
 
-  .foot__logo {
-    width: 34px;
-    height: 34px;
-    border-radius: var(--r-sm);
-    background: linear-gradient(135deg, var(--violet), var(--violet-light));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-  }
-
-  .foot__name {
+  .footer__name {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--fs-lg);
-    letter-spacing: -0.3px;
+    color: var(--text);
   }
 
-  .foot__desc {
-    font-size: var(--fs-md);
-    line-height: 1.6;
-    color: var(--text-muted);
-    text-wrap: pretty;
+  .footer__tag {
+    margin: 0;
+    line-height: 1.55;
   }
 
-  .foot__cols {
-    display: flex;
-    gap: 56px;
-    flex-wrap: wrap;
-  }
-
-  .foot__col {
+  .footer__col {
     display: flex;
     flex-direction: column;
-    gap: 11px;
-    font-size: var(--fs-md);
+    gap: 2px;
+  }
+
+  .footer__col-title {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--text-muted);
   }
 
-  .foot__col-title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: var(--fs-md);
-    color: var(--text);
-    margin-bottom: 3px;
+  .footer__col a:hover {
+    color: var(--lavender);
   }
 
-  .foot__legal {
-    padding-bottom: 34px;
-    font-size: var(--fs-sm);
-    color: var(--text-min);
+  .footer__bottom {
+    width: 100%;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 20px;
   }
 </style>

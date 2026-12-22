@@ -1,0 +1,425 @@
+---
+/**
+ * Widget del Turnero (columna derecha del hero).
+ *
+ * Es una DEMO con datos de ejemplo. La estructura esta pensada para conectarla
+ * al Turnero real mas adelante: toda la "data" (dias y horarios) sale de las
+ * funciones `proximosDiasHabiles()` y `horariosDe()` en el <script>, separadas
+ * del render. Para enchufar el backend real, se reemplazan esas dos funciones
+ * por un fetch y el resto del widget queda igual. Ver brief-integracion-vertice.
+ *
+ * Los dias se calculan en el cliente a partir de la fecha de hoy (los proximos
+ * 5 dias habiles), asi nunca quedan fechas viejas al pasar el tiempo.
+ */
+---
+
+<div class="turnero" data-turnero>
+  <div class="turnero__head">
+    <div>
+      <p class="turnero__eyebrow">Probalo acá · Turnero</p>
+      <p class="turnero__title">Reservá un turno de prueba</p>
+    </div>
+    <span class="turnero__live">En vivo</span>
+  </div>
+
+  <p class="turnero__hint">Así reservan tus clientes, sin llamarte. Ejemplo: consultorio dental.</p>
+
+  <!-- Vista de reserva -->
+  <div class="turnero__form" data-turnero-form>
+    <div>
+      <p class="turnero__step">1. Elegí el día</p>
+      <div class="turnero__days" data-turnero-days role="group" aria-label="Elegí el día"></div>
+    </div>
+
+    <div>
+      <p class="turnero__step">2. Elegí la hora</p>
+      <div class="turnero__times" data-turnero-times role="group" aria-label="Elegí la hora"></div>
+    </div>
+
+    <button type="button" class="turnero__confirm" data-turnero-confirm disabled>
+      Elegí una hora para confirmar
+    </button>
+  </div>
+
+  <!-- Vista confirmada -->
+  <div class="turnero__done" data-turnero-done role="status" tabindex="-1" hidden>
+    <span class="turnero__done-icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FE3B0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>
+    </span>
+    <p class="turnero__done-title">Turno confirmado</p>
+    <p class="turnero__done-text" data-turnero-summary></p>
+    <button type="button" class="turnero__reset" data-turnero-reset>Probar de nuevo</button>
+  </div>
+</div>
+
+{/* is:global porque los botones los crea el script y no llevan el atributo
+    de scope de Astro. Todo esta prefijado con .turnero, no se filtra. */}
+<style is:global>
+  .turnero {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-card);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: var(--sh-mock-hero);
+  }
+
+  .turnero__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .turnero__eyebrow {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--violet-light);
+  }
+
+  .turnero__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-xl);
+    margin-top: 4px;
+  }
+
+  .turnero__live {
+    flex: none;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--green-live);
+    border-radius: var(--r-pill);
+    padding: 4px 10px;
+  }
+
+  .turnero__hint {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .turnero__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .turnero__step {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .turnero__days {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .turnero__times {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .turnero__day,
+  .turnero__time {
+    font: inherit;
+    cursor: pointer;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border-max);
+    transition:
+      background var(--t),
+      border-color var(--t),
+      color var(--t);
+  }
+
+  .turnero__day {
+    border-radius: var(--r-btn);
+    padding: 10px 4px;
+    min-height: 56px;
+    text-align: center;
+  }
+
+  .turnero__day-label {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+  }
+
+  .turnero__day-num {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-xl);
+  }
+
+  .turnero__time {
+    border-radius: var(--r-md);
+    padding: 10px;
+    font-size: var(--fs-md);
+    min-height: 44px;
+  }
+
+  .turnero__day[aria-pressed='true'],
+  .turnero__time[aria-pressed='true'] {
+    background: var(--violet);
+    border-color: var(--violet);
+    color: var(--bg);
+  }
+
+  .turnero__day[aria-pressed='true'] .turnero__day-label {
+    color: var(--bg);
+  }
+
+  .turnero__day:not([aria-pressed='true']):hover,
+  .turnero__time:not([aria-pressed='true']):not(:disabled):hover {
+    border-color: var(--border-violet-hover);
+    background: var(--violet-wash);
+  }
+
+  .turnero__time:disabled {
+    cursor: not-allowed;
+    color: var(--text-min);
+    border: 1px dashed var(--border);
+    text-decoration: line-through;
+  }
+
+  .turnero__confirm {
+    font: inherit;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-base);
+    border: none;
+    border-radius: var(--r-btn);
+    padding: 15px;
+    min-height: 48px;
+    background: var(--violet);
+    color: var(--bg);
+    cursor: pointer;
+    transition: background var(--t), transform var(--t);
+  }
+
+  .turnero__confirm:not(:disabled):hover {
+    background: var(--violet-hover);
+    transform: translateY(-1px);
+  }
+
+  .turnero__confirm:disabled {
+    background: var(--border);
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+
+  /* Vista confirmada */
+  .turnero__done {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 8px 0;
+  }
+
+  .turnero__done:focus {
+    outline: none;
+  }
+
+  .turnero__form[hidden],
+  .turnero__done[hidden] {
+    display: none;
+  }
+
+  .turnero__done-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-pill);
+    background: rgba(143, 227, 176, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .turnero__done-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-xl);
+  }
+
+  .turnero__done-text {
+    font-size: var(--fs-md);
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  .turnero__reset {
+    background: transparent;
+    border: 1px solid var(--border-max);
+    color: var(--text);
+    border-radius: var(--r-md);
+    padding: 10px 16px;
+    font: inherit;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    min-height: 44px;
+    transition: border-color var(--t), background var(--t);
+  }
+
+  .turnero__reset:hover {
+    border-color: var(--border-violet-hover);
+    background: var(--violet-wash);
+  }
+
+  @media (max-width: 560px) {
+    .turnero {
+      padding: 22px;
+    }
+  }
+</style>
+
+<script>
+  /*
+   * ── Capa de DATOS (separada del render a proposito) ──────────────
+   * Para conectar el Turnero real, reemplazar estas dos funciones por
+   * llamadas al backend. El resto del widget no cambia.
+   */
+  const DIAS_SEMANA = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const HORARIOS = ['09:00', '10:30', '12:00', '14:00', '15:30', '17:00'];
+  // Horarios ocupados segun la POSICION del dia (0 = el primero de la lista).
+  const OCUPADOS_POR_POS = [[1, 3], [0, 4], [2], [1, 2, 5], [3]];
+
+  // Feriados no laborables fijos de Uruguay, como dia/mes.
+  const FERIADOS = ['1/1', '1/5', '18/7', '25/8', '25/12'];
+
+  interface DiaTurno {
+    label: string;
+    num: number;
+    fecha: Date;
+  }
+
+  function proximosDiasHabiles(n: number): DiaTurno[] {
+    const dias: DiaTurno[] = [];
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    // Arranca manana: "los proximos" dias habiles.
+    d.setDate(d.getDate() + 1);
+    while (dias.length < n) {
+      const dow = d.getDay();
+      const feriado = FERIADOS.includes(`${d.getDate()}/${d.getMonth() + 1}`);
+      if (dow !== 0 && dow !== 6 && !feriado) {
+        dias.push({ label: DIAS_SEMANA[dow], num: d.getDate(), fecha: new Date(d) });
+      }
+      d.setDate(d.getDate() + 1);
+    }
+    return dias;
+  }
+
+  function horariosDe(pos: number): { label: string; ocupado: boolean }[] {
+    const ocupados = OCUPADOS_POR_POS[pos % OCUPADOS_POR_POS.length] || [];
+    return HORARIOS.map((label, i) => ({ label, ocupado: ocupados.indexOf(i) !== -1 }));
+  }
+
+  /* ── Render + interaccion ─────────────────────────────────────── */
+  function initTurnero(root: HTMLElement): void {
+    const daysEl = root.querySelector<HTMLElement>('[data-turnero-days]');
+    const timesEl = root.querySelector<HTMLElement>('[data-turnero-times]');
+    const confirmBtn = root.querySelector<HTMLButtonElement>('[data-turnero-confirm]');
+    const formView = root.querySelector<HTMLElement>('[data-turnero-form]');
+    const doneView = root.querySelector<HTMLElement>('[data-turnero-done]');
+    const summaryEl = root.querySelector<HTMLElement>('[data-turnero-summary]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-turnero-reset]');
+    if (!daysEl || !timesEl || !confirmBtn || !formView || !doneView || !summaryEl || !resetBtn) {
+      return;
+    }
+
+    const dias = proximosDiasHabiles(5);
+    let diaSel = 0;
+    let horaSel: number | null = null;
+
+    // Al elegir un dia u hora solo se actualiza aria-pressed: recrear los botones
+    // haria perder el foco a quien navega con teclado.
+    function marcar(cont: HTMLElement, sel: number | null) {
+      Array.from(cont.children).forEach((b, i) => b.setAttribute('aria-pressed', String(i === sel)));
+    }
+
+    function pintarDias() {
+      dias.forEach((d, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'turnero__day';
+        b.setAttribute(
+          'aria-label',
+          d.fecha.toLocaleDateString('es-UY', { weekday: 'long', day: 'numeric', month: 'long' })
+        );
+        b.innerHTML = `<span class="turnero__day-label">${d.label}</span><span class="turnero__day-num">${d.num}</span>`;
+        b.addEventListener('click', () => {
+          diaSel = i;
+          horaSel = null;
+          marcar(daysEl!, diaSel);
+          pintarHoras();
+          actualizarConfirm();
+        });
+        daysEl!.appendChild(b);
+      });
+      marcar(daysEl!, diaSel);
+    }
+
+    function pintarHoras() {
+      timesEl!.innerHTML = '';
+      horariosDe(diaSel).forEach((h, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'turnero__time';
+        b.textContent = h.label;
+        b.disabled = h.ocupado;
+        if (h.ocupado) b.setAttribute('aria-label', `${h.label}, ocupado`);
+        b.addEventListener('click', () => {
+          horaSel = i;
+          marcar(timesEl!, horaSel);
+          actualizarConfirm();
+        });
+        timesEl!.appendChild(b);
+      });
+      marcar(timesEl!, horaSel);
+    }
+
+    function actualizarConfirm() {
+      const listo = horaSel !== null;
+      confirmBtn!.disabled = !listo;
+      confirmBtn!.textContent = listo ? 'Confirmar turno' : 'Elegí una hora para confirmar';
+    }
+
+    confirmBtn.addEventListener('click', () => {
+      if (horaSel === null) return;
+      const d = dias[diaSel];
+      const hora = HORARIOS[horaSel];
+      summaryEl.textContent =
+        `Turno el ${d.label.toLowerCase()} ${d.num} a las ${hora}. El cliente recibe un ` +
+        'recordatorio por WhatsApp el día anterior y vos lo ves en tu agenda.';
+      formView.hidden = true;
+      doneView.hidden = false;
+      doneView.focus();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      horaSel = null;
+      doneView.hidden = true;
+      formView.hidden = false;
+      pintarHoras();
+      actualizarConfirm();
+      daysEl.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
+    });
+
+    pintarDias();
+    pintarHoras();
+    actualizarConfirm();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-turnero]').forEach(initTurnero);
+</script>

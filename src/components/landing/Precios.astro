@@ -1,0 +1,380 @@
+---
+import Check from '../icons/Check.astro';
+import { wa } from '../../config/site';
+import { landing, suscripciones, combo, condiciones } from '../../data/precios';
+---
+
+<section id="precios" class="precios">
+  <div class="precios__inner container">
+    <div class="precios__head">
+      <p class="kicker">Precios</p>
+      <h2 class="t-h2">Precios claros, sin letra chica</h2>
+      <p class="t-lead">
+        La web se paga una sola vez. Los turnos online y el WhatsApp automático funcionan todo el
+        tiempo, por eso van con una cuota mensual accesible.
+      </p>
+    </div>
+
+    <!-- Web: pago unico -->
+    <article class="precios__landing">
+      <div class="precios__landing-copy">
+        <p class="kicker">{landing.eyebrow}</p>
+        <h3 class="precios__landing-title">{landing.nombre}</h3>
+        <p class="precios__landing-desc">{landing.desc}</p>
+        <p class="precios__landing-extra">{landing.extra}</p>
+      </div>
+      <div class="precios__landing-buy">
+        <p class="precios__price">
+          <span class="precios__price-num">{landing.usd}</span>
+          <span class="precios__price-unit">{landing.unidad}</span>
+        </p>
+        <a class="btn btn--violet btn--wide" href={wa(landing.waMsg)}>{landing.cta}</a>
+      </div>
+    </article>
+
+    <!-- Suscripciones -->
+    <div class="precios__subs">
+      <h3 class="precios__subs-title">Suscripciones: turnos y atención automática</h3>
+      <div class="precios__grid">
+        {
+          suscripciones.map((plan) => (
+            <article class="plan">
+              <h4 class="plan__name">{plan.nombre}</h4>
+              <p class="plan__sub">{plan.subtitulo}</p>
+              <p class="precios__price">
+                <span class="precios__price-num">{plan.usd}</span>
+                <span class="precios__price-unit">{plan.aprox}</span>
+              </p>
+              <ul class="plan__features">
+                {plan.features.map((f) => (
+                  <li>
+                    <span class="plan__check">
+                      <Check size={14} color="#9A93E8" />
+                    </span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a class="btn btn--outline btn--wide plan__cta" href={wa(plan.waMsg)}>
+                {plan.cta}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Combo destacado -->
+    <article class="combo">
+      <span class="combo__badge">{combo.badge}</span>
+      <div class="combo__head">
+        <h3 class="combo__title">{combo.nombre}</h3>
+        <p class="combo__desc">{combo.desc}</p>
+      </div>
+      <div class="combo__variants">
+        {
+          combo.variantes.map((v) => (
+            <div class="combo__variant">
+              <div>
+                <p class="combo__variant-name">{v.nombre}</p>
+                <p class="combo__variant-detail">{v.detalle}</p>
+              </div>
+              <p class="precios__price">
+                <span class="precios__price-num combo__variant-num">{v.usd}</span>
+                <span class="precios__price-unit">{v.aprox}</span>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+      <a class="btn btn--violet combo__cta" href={wa(combo.waMsg)}>{combo.cta}</a>
+    </article>
+
+    <!-- Condiciones -->
+    <div class="precios__cond">
+      {
+        condiciones.map((c) => (
+          <span class={c.destacado ? 'precios__cond-item precios__cond-item--strong' : 'precios__cond-item'}>
+            {c.texto}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .precios {
+    padding: 96px 0;
+  }
+
+  .precios__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .precios__head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 720px;
+  }
+
+  .precios__price {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .precios__price-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 40px;
+    letter-spacing: -1px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .precios__price-unit {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+  }
+
+  /* ── Landing pago unico ── */
+  .precios__landing {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-pack);
+    padding: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .precios__landing-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 1 420px;
+  }
+
+  .precios__landing-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-2xl);
+    margin: 0;
+  }
+
+  .precios__landing-desc {
+    font-size: var(--fs-md);
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .precios__landing-extra {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .precios__landing-buy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .precios__landing .precios__price-num {
+    font-size: 40px;
+  }
+
+  /* ── Suscripciones ── */
+  .precios__subs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .precios__subs-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-2xl);
+    margin: 0;
+  }
+
+  .precios__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .plan {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-pack);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .plan__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-xl);
+    margin: 0;
+  }
+
+  .plan__sub {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .plan__features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: var(--fs-md);
+    color: var(--text-dim);
+  }
+
+  .plan__features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .plan__check {
+    display: inline-flex;
+    margin-top: 3px;
+  }
+
+  .plan__cta {
+    margin-top: auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* ── Combo ── */
+  .combo {
+    position: relative;
+    background: var(--surface-raised);
+    border: 2px solid var(--violet);
+    border-radius: var(--r-pack);
+    padding: 30px 28px 28px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .combo__badge {
+    position: absolute;
+    top: -14px;
+    left: 28px;
+    background: var(--violet);
+    color: var(--bg);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: var(--r-pill);
+  }
+
+  .combo__head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .combo__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-2xl);
+    margin: 0;
+  }
+
+  .combo__desc {
+    font-size: var(--fs-md);
+    line-height: 1.6;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .combo__variants {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .combo__variant {
+    background: var(--surface);
+    border: 1px solid var(--border-max);
+    border-radius: var(--r-mock);
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .combo__variant-name {
+    font-weight: 600;
+    font-size: var(--fs-base);
+    margin: 0;
+  }
+
+  .combo__variant-detail {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .combo__variant-num {
+    font-size: 30px;
+  }
+
+  .combo__cta {
+    align-self: flex-start;
+  }
+
+  /* ── Condiciones ── */
+  .precios__cond {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    font-size: var(--fs-md);
+    color: var(--text-dim);
+    border: 1px dashed var(--border-max);
+    border-radius: var(--r-inner);
+    padding: 18px 22px;
+  }
+
+  .precios__cond-item--strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  @media (max-width: 1024px) {
+    .precios {
+      padding: 72px 0;
+    }
+    .precios__grid {
+      grid-template-columns: 1fr;
+    }
+    .combo__variants {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -17,16 +17,18 @@ interface Props {
   themeColor?: string;
   /** Las demos no se indexan como contenido propio de Vertice. */
   noindex?: boolean;
+  /** Datos estructurados schema.org de la pagina. */
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, fonts, themeColor = '#0D0B1A', noindex = false } = Astro.props;
+const { title, description, fonts, themeColor = '#0D0B1A', noindex = false, jsonLd } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 const ogImage = new URL('/og-image.png', SITE_URL).href;
 
 // Favicon con la V de la marca, inline para no pedir un request extra.
 const favicon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237C5CFF'/%3E%3Cpolyline points='7 21 16 10 25 21' fill='none' stroke='%230D0B1A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237F77DD'/%3E%3Cpolyline points='7 21 16 10 25 21' fill='none' stroke='%230D0B1A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
 ---
 
 <!doctype html>
@@ -53,6 +55,8 @@ const favicon =
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href={favicon} />
+
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
 
     {
       fonts && (

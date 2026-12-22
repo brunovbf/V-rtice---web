@@ -2,29 +2,31 @@
 import { rubros } from '../../data/landing';
 ---
 
-<div class="strip container">
-  <span class="strip__label">Pensado para:</span>
-  {rubros.map((r) => <span class="chip">{r}</span>)}
-</div>
+<section class="rubros" aria-label="Rubros">
+  <div class="rubros__inner container">
+    <span class="rubros__label">Pensado para</span>
+    {rubros.map((r) => <span class="rubros__item">{r}</span>)}
+  </div>
+</section>
 
 <style>
-  .strip {
-    margin: 16px auto 0;
-    padding-top: 22px;
-    padding-bottom: 22px;
+  .rubros {
     border-top: 1px solid var(--border-soft);
     border-bottom: 1px solid var(--border-soft);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-    color: var(--text-faint);
-    font-size: var(--fs-sm);
+    padding: 26px 0;
   }
 
-  .strip__label {
-    font-weight: 600;
+  .rubros__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    font-size: var(--fs-md);
     color: var(--text-muted);
+  }
+
+  .rubros__label {
+    color: var(--text);
+    font-weight: 600;
   }
 </style>

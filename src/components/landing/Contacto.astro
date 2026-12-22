@@ -1,140 +1,97 @@
 ---
-import Chevron from '../icons/Chevron.astro';
 import Check from '../icons/Check.astro';
-import Arrow from '../icons/Arrow.astro';
-import WhatsApp from '../icons/WhatsApp.astro';
 import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, wa } from '../../config/site';
 import { necesidades } from '../../data/landing';
-
-const garantias = [
-  'Respuesta el mismo día',
-  'Precio fijo, sin sorpresas',
-  'Capacitación y soporte incluidos',
-];
 ---
 
-<section id="contacto" class="contact container">
-  <div class="reveal contact__head">
-    <p class="eyebrow">
-      <Chevron size={16} />
-      Hablemos
-    </p>
-    <h2 class="t-h2 contact__title">Contame qué necesitás y te paso un presupuesto</h2>
-  </div>
-
-  <div class="reveal contact__card">
-    <div class="contact__aside">
-      <div>
-        <p class="contact__pitch">Sin compromiso y con precio fijo cerrado.</p>
-        <p class="contact__sub">
-          Te respondo el mismo día con una idea concreta para tu negocio.
-        </p>
-      </div>
-
-      <div class="contact__guarantee">
-        <p class="contact__guarantee-title">Trabajás tranquilo</p>
-        {
-          garantias.map((g) => (
-            <div class="check contact__check">
-              <span class="check__box">
-                <Check />
-              </span>
-              {g}
-            </div>
-          ))
-        }
-      </div>
-
-      <a class="contact__direct" href={wa('Hola Bruno, quiero consultarte por un proyecto')}>
-        <span class="contact__direct-icon">
-          <WhatsApp size={21} />
-        </span>
-        <span>
-          <span class="contact__direct-label">O escribime directo</span>
-          <span class="contact__direct-num">{WHATSAPP_DISPLAY}</span>
-        </span>
+<section id="contacto" class="contact">
+  <div class="contact__inner container">
+    <div class="contact__copy">
+      <p class="kicker">Hablemos</p>
+      <h2 class="t-h2">Contame qué necesitás y te paso un presupuesto</h2>
+      <p class="t-lead">
+        Te respondo el mismo día con una idea concreta para tu negocio. Sin compromiso y con precio
+        fijo cerrado.
+      </p>
+      <a class="btn btn--violet contact__direct" href={wa('Hola Bruno, quiero un presupuesto')}>
+        Escribime al {WHATSAPP_DISPLAY}
       </a>
     </div>
 
-    <div class="contact__formwrap">
+    <div class="contact__card">
+      {/* El submit lo maneja src/scripts/waForm.ts; la validacion es la nativa.
+          Los pattern van con String.raw: entre comillas Astro se come las barras. */}
       <form
         class="contact__form"
         data-wa-form
         data-wa-number={WHATSAPP_NUMBER}
         data-wa-intro="Hola Bruno, te escribo desde la web de Vértice."
       >
-        <div class="contact__row">
+        {/* Honeypot antispam: invisible para humanos; si un bot lo completa, no se envia. */}
+        <input
+          class="contact__hp"
+          type="text"
+          name="empresa"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          data-wa-hp
+        />
+
+        <label class="contact__field">
+          Tu nombre
           <input
             type="text"
             name="nombre"
-            placeholder="Tu nombre"
-            aria-label="Tu nombre"
+            placeholder="Ej.: Laura"
+            autocomplete="name"
             data-wa-label="Nombre"
+            pattern={String.raw`.*\S.*`}
+            title="Escribí tu nombre"
             required
           />
+        </label>
+
+        <label class="contact__field">
+          Tu WhatsApp
           <input
             type="tel"
             name="whatsapp"
-            placeholder="WhatsApp"
-            aria-label="Tu WhatsApp"
+            placeholder="09X XXX XXX"
+            autocomplete="tel"
             data-wa-label="WhatsApp"
+            pattern={String.raw`\s*\+?([\s.\-]*[0-9]){8,15}\s*`}
+            title="Escribí un número válido, por ejemplo 099 123 456"
             required
           />
-        </div>
+        </label>
 
-        <select name="necesidad" aria-label="Qué necesitás" data-wa-label="Necesita" data-wa-skip="">
-          <option value="">¿Qué necesitás?</option>
-          {necesidades.map((n) => <option value={n}>{n}</option>)}
-        </select>
+        <label class="contact__field">
+          ¿Qué necesitás?
+          <select name="necesidad" data-wa-label="Necesita">
+            {necesidades.map((n) => <option value={n}>{n}</option>)}
+          </select>
+        </label>
 
-        <textarea
-          name="mensaje"
-          rows="3"
-          placeholder="Contame un poco de tu negocio (opcional)"
-          aria-label="Contame un poco de tu negocio"
-          data-wa-label="Mensaje"></textarea>
-
-        <button type="submit" class="contact__submit">
-          <WhatsApp size={19} color="#0D0B1A" />
-          Enviar y recibir presupuesto
-          <Arrow size={17} color="#0D0B1A" />
-        </button>
-
-        <p class="contact__note">Te respondo por WhatsApp al número que dejes.</p>
+        <button type="submit" class="contact__submit">Enviar y recibir presupuesto</button>
+        <p class="contact__note">Se abre WhatsApp con tu mensaje ya escrito.</p>
       </form>
 
-      {/*
-        `tabindex="-1"` no lo mete en el orden de tabulacion: solo lo hace
-        enfocable por codigo. Hace falta porque al enviar se oculta el form
-        con el foco todavia puesto en su boton, y quien navega con teclado
-        quedaba parado sobre un elemento invisible.
-      */}
+      {/* tabindex="-1": enfocable por codigo al ocultarse el form, sin entrar en el orden de tab. */}
       <div class="contact__sent" data-wa-sent hidden role="status" tabindex="-1">
         <span class="contact__sent-icon" data-wa-icon>
-          <Check size={22} color="#5BE3A7" />
+          <Check size={22} color="#8FE3B0" />
         </span>
         <p class="contact__sent-title" data-wa-title>¡Listo! Te abrí el chat</p>
         <p class="contact__sent-text" data-wa-text>
           Si no se abrió solo, escribime al {WHATSAPP_DISPLAY} y te respondo el mismo día.
         </p>
-        {/*
-          Salida cuando el navegador bloquea el pop-up de wa.me. Un click sobre
-          un <a> real nunca se bloquea, a diferencia de window.open, asi que
-          este link siempre funciona. El href lo completa waForm.ts con el
-          mismo mensaje que ya se habia armado.
-        */}
+        {/* Salida si el navegador bloquea el pop-up. El href lo completa waForm.ts. */}
         <a class="contact__sent-open" data-wa-open href="#" target="_blank" rel="noopener" hidden>
           Abrir WhatsApp
         </a>
-        {/*
-          Sin esto el formulario quedaba muerto hasta recargar la pagina. Los
-          dos motivos reales para volver son que el navegador bloqueo el
-          pop-up o que el visitante se equivoco en un dato, asi que al volver
-          NO se limpian los campos: se recuperan tal cual los dejo.
-        */}
-        <button type="button" class="contact__sent-back" data-wa-back>
-          Volver al formulario
-        </button>
+        {/* Al volver NO se limpian los campos: quedan como los dejo el visitante. */}
+        <button type="button" class="contact__sent-back" data-wa-back>Volver al formulario</button>
       </div>
     </div>
   </div>
@@ -142,270 +99,135 @@ const garantias = [
 
 <style>
   .contact {
-    margin-top: 80px;
+    padding: 96px 0;
   }
 
-  .contact__head {
-    margin-bottom: 40px;
+  .contact__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
   }
 
-  .contact__title {
-    max-width: 640px;
+  .contact__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact__direct {
+    align-self: flex-start;
   }
 
   .contact__card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--r-form);
-    padding: 52px 48px;
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 48px;
-    align-items: stretch;
-    box-shadow: 0 40px 90px -40px rgba(124, 92, 255, 0.4);
-  }
-
-  .contact__aside {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 28px;
-  }
-
-  .contact__pitch {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-xl);
-    line-height: 1.35;
-    margin-bottom: 12px;
-    text-wrap: pretty;
-  }
-
-  .contact__sub {
-    font-size: var(--fs-base);
-    line-height: 1.6;
-    color: var(--text-dim);
-  }
-
-  .contact__guarantee {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    padding: 24px;
-    border-radius: var(--r-mock);
-    background: rgba(91, 227, 167, 0.06);
-    border: 1px solid rgba(91, 227, 167, 0.2);
-  }
-
-  .contact__guarantee-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-xs);
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 2px;
-  }
-
-  .contact__check {
-    font-size: var(--fs-md);
-    color: var(--text-soft);
-    gap: 10px;
-  }
-
-  .contact__direct {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding-top: 22px;
-    border-top: 1px solid var(--border);
-  }
-
-  .contact__direct-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: var(--r-md);
-    background: rgba(91, 227, 167, 0.14);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-  }
-
-  .contact__direct-label {
-    display: block;
-    font-size: var(--fs-xs);
-    color: var(--text-muted);
-    line-height: 1.3;
-  }
-
-  .contact__direct-num {
-    display: block;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-lg);
-    color: var(--text);
-    line-height: 1.3;
+    border-radius: var(--r-pack);
+    padding: 28px;
   }
 
   .contact__form {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
   }
 
-  .contact__row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+  .contact__form[hidden] {
+    display: none;
   }
 
-  .contact__form input,
-  .contact__form select,
-  .contact__form textarea {
+  /* Honeypot: recortado en el lugar, sin provocar scroll horizontal. */
+  .contact__hp {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-soft);
+  }
+
+  .contact__field input,
+  .contact__field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 14px;
     background: var(--bg);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--r-md);
-    padding: 14px 16px;
+    border: 1px solid var(--border-max);
+    border-radius: 10px;
     color: var(--text);
     font-size: var(--fs-md);
-    font-family: var(--font-body);
-    outline: none;
-    width: 100%;
-    transition: border-color var(--t);
   }
 
-  .contact__form select {
-    color: var(--text-dim);
+  .contact__field input:focus-visible,
+  .contact__field select:focus-visible {
+    outline: 2px solid var(--violet-light);
+    outline-offset: 1px;
   }
 
-  .contact__form textarea {
-    resize: vertical;
-  }
-
-  .contact__form input:focus,
-  .contact__form select:focus,
-  .contact__form textarea:focus {
-    border-color: var(--border-violet-mid);
-  }
-
-  .contact__form ::placeholder {
+  .contact__field ::placeholder {
     color: var(--text-faint);
+    opacity: 1;
   }
 
   .contact__submit {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: var(--green);
-    color: var(--bg);
+    min-height: 48px;
+    padding: 15px;
     border: none;
-    padding: 16px;
     border-radius: var(--r-btn);
+    background: var(--violet);
+    color: var(--bg);
     font-weight: 700;
     font-size: var(--fs-base);
-    font-family: var(--font-display);
     cursor: pointer;
-    box-shadow: 0 12px 30px -8px rgba(91, 227, 167, 0.5);
-    transition:
-      transform var(--t),
-      box-shadow var(--t);
+    transition: background var(--t);
   }
 
   .contact__submit:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 36px -8px rgba(91, 227, 167, 0.65);
+    background: var(--violet-hover);
   }
 
   .contact__note {
-    text-align: center;
     font-size: var(--fs-sm);
-    color: var(--text-faint);
-    margin-top: 2px;
+    color: var(--text-muted);
   }
 
-  /*
-   * Estado `sent`.
-   *
-   * OJO: aca habia un `height: 100%`. El wrap es un div dentro de un grid, asi
-   * que el 100% se resolvia contra la columna de al lado (las tarjetas de
-   * contacto, mas altas) y el panel terminaba midiendo 674px cuando su
-   * contenido necesita 200. Eran ~470px de vacio abajo del texto. El alto lo
-   * fija `min-height`, que ademas amortigua el salto contra el form.
-   */
+  /* ---------- Estado enviado ---------- */
+
   .contact__sent {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-height: 300px;
+    gap: 12px;
+    min-height: 320px;
     text-align: center;
-    padding: 32px 24px;
-    border-radius: var(--r-mock);
-    background: rgba(91, 227, 167, 0.06);
-    border: 1px solid rgba(91, 227, 167, 0.2);
   }
 
-  .contact__sent[hidden] {
-    display: none;
+  .contact__sent:focus {
+    outline: none;
   }
 
-  /*
-   * Estado bloqueado: el pop-up no se abrio. Deja de ser un exito, asi que
-   * pierde el verde de confirmacion y toma el violeta neutro de la marca.
-   */
-  .contact__sent--blocked {
-    background: var(--violet-wash);
-    border-color: var(--border-violet);
-  }
-
-  .contact__sent-open {
-    margin-top: 4px;
-    display: inline-flex;
-    align-items: center;
-    background: var(--green);
-    color: var(--bg);
-    font-weight: 700;
-    font-size: var(--fs-base);
-    /* 13px de padding para que el alto llegue a 44px, el minimo tactil. */
-    padding: 13px 22px;
-    border-radius: var(--r-pill);
-    white-space: nowrap;
-    text-decoration: none;
-  }
-
+  .contact__sent[hidden],
+  .contact__sent-icon[hidden],
   .contact__sent-open[hidden] {
     display: none;
   }
 
-  .contact__sent-back {
-    margin-top: 6px;
-    background: none;
-    border: 1px solid var(--border-strong);
-    color: var(--text-soft);
-    font: inherit;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    /* 13px de padding para que el alto llegue a 44px, el minimo tactil. */
-    padding: 13px 20px;
-    border-radius: var(--r-pill);
-    /* El panel es flex column: sin esto el boton se encoge y parte el texto. */
-    white-space: nowrap;
-    cursor: pointer;
-    transition: border-color 0.18s ease, color 0.18s ease;
-  }
-
-  .contact__sent-back:hover {
-    border-color: var(--border-violet);
-    color: var(--text);
-  }
-
   .contact__sent-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: var(--r-btn);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     background: var(--green-wash);
     display: flex;
     align-items: center;
@@ -421,25 +243,55 @@ const garantias = [
   .contact__sent-text {
     font-size: var(--fs-md);
     line-height: 1.6;
-    color: var(--text-dim);
+    color: var(--text-soft);
     max-width: 320px;
   }
 
+  .contact__sent-open,
+  .contact__sent-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: var(--fs-md);
+  }
+
+  .contact__sent-open {
+    background: var(--violet);
+    color: var(--bg);
+  }
+
+  .contact__sent-open:hover {
+    background: var(--violet-hover);
+    color: var(--bg);
+  }
+
+  .contact__sent-back {
+    background: none;
+    border: 1px solid var(--border-max);
+    color: var(--text);
+    cursor: pointer;
+  }
+
   @media (max-width: 1024px) {
-    .contact__card {
+    .contact {
+      padding: 72px 0;
+    }
+    .contact__inner {
       grid-template-columns: 1fr;
-      gap: 34px;
-      padding: 40px 34px;
+      gap: 36px;
     }
   }
 
   @media (max-width: 560px) {
     .contact__card {
-      padding: 30px 24px;
+      padding: 22px;
     }
-
-    .contact__row {
-      grid-template-columns: 1fr;
+    .contact__direct {
+      align-self: stretch;
+      justify-content: center;
     }
   }
 </style>

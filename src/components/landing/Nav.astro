@@ -2,13 +2,8 @@
 /**
  * Nav.
  *
- * En escritorio es un div plano que se va con el scroll, como el prototipo (el
- * README lo describe sticky, pero la palabra "scroll" no aparece ni una vez en
- * el .dc.html).
- *
- * Abajo de 860px si es sticky, con fondo blureado al scrollear: ahi los links
- * se reemplazan por la hamburguesa, y un menu al que solo llegas volviendo al
- * tope de la pagina no sirve de nada.
+ * Fijo en todos los tamanos. Abajo de 860px los links se reemplazan por la
+ * hamburguesa.
  */
 import Chevron from '../icons/Chevron.astro';
 import { wa } from '../../config/site';
@@ -18,23 +13,20 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
 
 <header class="nav" id="nav">
   <div class="nav__inner container">
-    <a class="nav__brand" id="navBrand" href="#hero" aria-label="Vértice — inicio">
+    <a class="nav__brand" id="navBrand" href="#inicio" aria-label="Vértice — inicio">
       <span class="nav__logo">
-        <Chevron size={26} color="#0D0B1A" width={4} double id="navLogoV" />
+        <Chevron size={21} color="#0D0B1A" width={4} double id="navLogoV" />
       </span>
       <span class="nav__wordmark">Vértice</span>
     </a>
 
-    {/*
-      El orden sigue el de la pagina: Servicios (01-03) → Demos → Planillas
-      (04-05). "Planillas" existe porque los packs pasaron a ser seccion propia
-      despues de las demos, y sin este link no se llegaba desde el nav.
-    */}
+    {/* El orden sigue el de la pagina: Probalo → Demos → Precios → Sobre mi → FAQ. */}
     <nav class="nav__links" aria-label="Navegación principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#servicios">Precios</a>
-      <a href="#casos">Demos</a>
-      <a href="#packs">Planillas</a>
+      <a href="#probalo">Probalo</a>
+      <a href="#demos">Demos</a>
+      <a href="#precios">Precios</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#faq">Preguntas</a>
 
       <button
         class="nav__burger"
@@ -75,26 +67,34 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
   </div>
 
   <nav class="menu__links" aria-label="Menú">
-    <a href="#servicios"><Chevron size={14} />Servicios</a>
-    <a href="#servicios"><Chevron size={14} />Precios</a>
-    <a href="#casos"><Chevron size={14} />Demos</a>
-    <a href="#packs"><Chevron size={14} />Planillas</a>
-    <a href="#sobre"><Chevron size={14} />Sobre mí</a>
+    <a href="#probalo"><Chevron size={14} />Probalo</a>
+    <a href="#demos"><Chevron size={14} />Demos</a>
+    <a href="#precios"><Chevron size={14} />Precios</a>
+    <a href="#sobre-mi"><Chevron size={14} />Sobre mí</a>
+    <a href="#faq"><Chevron size={14} />Preguntas</a>
   </nav>
 
   <a class="menu__cta" href={waLink}>Escribime</a>
 </div>
 
 <style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13, 11, 26, 0.92);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
   .nav__inner {
-    padding-top: 22px;
-    padding-bottom: 22px;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
   .nav__brand {
+    min-height: 44px;
     display: flex;
     align-items: center;
     gap: 13px;
@@ -106,23 +106,20 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
   }
 
   .nav__logo {
-    width: 46px;
-    height: 46px;
-    /* 12px en el prototipo. No usar --r-inner (14px): es otro radio. */
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--violet), var(--violet-light));
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--violet);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--sh-logo);
     flex: none;
   }
 
   .nav__wordmark {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: var(--fs-2xl);
-    letter-spacing: -0.5px;
+    font-weight: 700;
+    font-size: 20px;
     line-height: 1;
   }
 
@@ -136,17 +133,20 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
 
   .nav__cta {
     background: var(--violet);
-    color: #fff;
-    padding: 10px 20px;
-    /* 10px: el unico radio de 10 en toda la landing. */
+    /* Texto oscuro: blanco sobre #7F77DD no pasa el contraste AA. */
+    color: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
     border-radius: 10px;
-    font-weight: 600;
+    font-weight: 700;
     transition: background var(--t);
   }
 
   .nav__cta:hover {
     background: var(--violet-hover);
-    color: #fff;
+    color: var(--bg);
   }
 
   /* ---------- Hamburguesa ---------- */
@@ -219,7 +219,7 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 20px;
+    gap: 6px;
   }
 
   /*
@@ -228,6 +228,7 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
    * el mismo gesto. Mas grande o mas claro compite con el texto de 24/700.
    */
   .menu__links a {
+    min-height: 44px;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -243,7 +244,7 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
     align-items: center;
     justify-content: center;
     background: var(--violet);
-    color: #fff;
+    color: var(--bg);
     padding: 16px;
     border-radius: var(--r-btn);
     font-weight: 700;
@@ -251,7 +252,8 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
   }
 
   .menu__cta:hover {
-    color: #fff;
+    color: var(--bg);
+    background: var(--violet-hover);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -263,23 +265,6 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
   /* ---------- Mobile ---------- */
 
   @media (max-width: 860px) {
-    /* Sticky solo aca: la hamburguesa tiene que estar siempre al alcance. */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      border-bottom: 1px solid transparent;
-      transition:
-        background 0.25s ease,
-        border-color 0.25s ease;
-    }
-
-    .nav.is-scrolled {
-      background: rgba(13, 11, 26, 0.72);
-      backdrop-filter: blur(10px);
-      border-bottom-color: var(--border-soft);
-    }
-
     .nav__links a:not(.nav__cta) {
       display: none;
     }

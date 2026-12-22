@@ -3,52 +3,54 @@
 export const trust = [
   'Entrega en ~7 días',
   'Precio fijo, sin sorpresas',
-  'Pagás una vez, el sitio es tuyo',
+  'El sitio es tuyo',
 ];
 
-export const rubros = ['Comercios', 'Profesionales', 'Emprendimientos', 'Servicios'];
+export const rubros = [
+  'Consultorios dentales',
+  'Veterinarias',
+  'Estudios jurídicos',
+  'Fisioterapia',
+  'Barberías',
+  'Ferreterías',
+  'Comercios y profesionales',
+];
 
 export const pasos = [
-  {
-    n: '1',
-    title: 'Consulta gratis',
-    desc: 'Hablamos por WhatsApp y entiendo qué necesitás resolver. Sin compromiso.',
-  },
-  {
-    n: '2',
-    title: 'Propuesta y acuerdo',
-    desc: 'Precio fijo, tiempos claros y qué vas a recibir. Sin sorpresas.',
-  },
-  {
-    n: '3',
-    title: 'Entrega y soporte',
-    desc: 'Recibís todo funcionando, con capacitación y soporte después.',
-  },
+  { n: '01', title: 'Charlamos', desc: 'Por WhatsApp, gratis y sin compromiso. Entiendo qué necesitás resolver.' },
+  { n: '02', title: 'Propuesta', desc: 'Precio fijo, tiempos claros y qué vas a recibir, por escrito.' },
+  { n: '03', title: 'Publicamos', desc: 'Revisás, ajustamos y tu sitio sale online en unos 7 días.' },
+  { n: '04', title: 'Soporte', desc: 'Te capacito para usarlo y sigo disponible después de la entrega.' },
 ];
 
 export const sobreMi = [
-  'Melo, Cerro Largo',
+  'Egresado de Jóvenes a Programar',
   'Trato directo, sin intermediarios',
-  'Precio fijo desde el arranque',
+  'Melo, Cerro Largo · trabajo con todo Uruguay',
 ];
 
-/**
- * ─────────────────────────────────────────────────────────────────
- *  INTERRUPTOR DE LA FOTO DE "SOBRE MI"
- *
- *  En `false` la seccion va a una sola columna, con el texto de
- *  protagonista. Antes habia un recuadro que decia "Foto de Bruno":
- *  eso le anunciaba al visitante que faltaba algo, justo en la unica
- *  seccion que existe para probar que atras hay una persona.
- *
- *  PARA PONER LA FOTO (3 pasos):
- *    1. Guardar la imagen en `src/assets/bruno.jpg` — vertical, 4/5.
- *    2. En `SobreMi.astro`, descomentar los dos imports y la linea <Image>
- *       (las tres estan marcadas con "PASO 2").
- *    3. Poner esto en `true`.
- * ─────────────────────────────────────────────────────────────────
- */
-export const mostrarFotoBruno = false;
+export const faqs = [
+  {
+    q: '¿El sitio queda a mi nombre?',
+    a: 'Sí. Pagás una vez y el sitio y los archivos son tuyos. El dominio está incluido el primer año.',
+  },
+  {
+    q: '¿Cuánto demora?',
+    a: 'Una landing está lista en unos 7 días hábiles desde que tengo tus textos y fotos.',
+  },
+  {
+    q: '¿Tengo que pagar todos los meses?',
+    a: 'No para la web: es pago único. El mantenimiento es opcional y sin permanencia. El agente de WhatsApp y el Turnero sí tienen una cuota mensual, porque funcionan todo el tiempo.',
+  },
+  {
+    q: '¿Trabajás solo en Melo?',
+    a: 'No. Estoy en Melo, Cerro Largo, y trabajo con negocios de todo Uruguay por WhatsApp y videollamada.',
+  },
+  {
+    q: '¿Y si no sé qué necesito?',
+    a: 'Escribime igual. La primera charla es gratis y te digo qué te conviene, aunque sea empezar por lo más simple.',
+  },
+];
 
 /**
  * ─────────────────────────────────────────────────────────────────
@@ -88,9 +90,10 @@ export const testimonios = [
 
 /** Opciones del select del formulario de contacto. */
 export const necesidades = [
-  'Una landing page',
-  'Un sitio institucional',
-  'Un pack de planillas',
-  'Mantenimiento web',
+  'Una landing (pago único)',
+  'Turnero online',
+  'Agente de WhatsApp',
+  'Combo agente + turnero',
+  'Un pack de planillas Excel',
   'No estoy seguro, quiero asesoría',
 ];

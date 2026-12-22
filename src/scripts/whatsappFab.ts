@@ -8,7 +8,7 @@
  */
 export function initWhatsAppFab(): void {
   const fab = document.getElementById('waFab');
-  const hero = document.getElementById('hero');
+  const hero = document.getElementById('inicio');
   const contacto = document.getElementById('contacto');
   if (!fab || !hero) return;
   if (!('IntersectionObserver' in window)) return;

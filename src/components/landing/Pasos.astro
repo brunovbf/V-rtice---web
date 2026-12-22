@@ -2,96 +2,96 @@
 import { pasos } from '../../data/landing';
 ---
 
-<div class="container steps-wrap">
-  {/*
-    El recuadro NO revela: si el contenedor estuviera armado en opacity:0, sus
-    hijos igual dispararian el observer (que mira geometria, no opacidad) y el
-    escalonado se consumiria detras de un padre invisible. El marco queda fijo
-    y los pasos entran de a uno adentro.
-  */}
-  <div class="steps">
-    {
-      pasos.map((p, i) => (
-        <div class="reveal step" style={`--rv-i:${Math.min(i, 4)}`}>
-          <span class="step__n">{p.n}</span>
-          <div>
-            <h3 class="step__title">{p.title}</h3>
-            <p class="step__desc">{p.desc}</p>
-          </div>
-        </div>
-      ))
-    }
+<section class="pasos">
+  <div class="pasos__inner container">
+    <div class="pasos__head">
+      <p class="kicker">Cómo trabajamos</p>
+      <h2 class="t-h2">De la charla a tu sitio online en 4 pasos</h2>
+    </div>
+
+    <ol class="pasos__grid">
+      {
+        pasos.map((p) => (
+          <li class="paso">
+            <span class="paso__num">{p.n}</span>
+            <h3 class="paso__title">{p.title}</h3>
+            <p class="paso__desc">{p.desc}</p>
+          </li>
+        ))
+      }
+    </ol>
   </div>
-</div>
+</section>
 
 <style>
-  .steps-wrap {
-    margin-top: 74px;
+  .pasos {
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 96px 0;
   }
 
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: var(--r-card);
-    overflow: hidden;
-    background: rgba(22, 18, 43, 0.5);
-  }
-
-  .step {
+  .pasos__inner {
     display: flex;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .pasos__head {
+    display: flex;
+    flex-direction: column;
     gap: 14px;
-    padding: 26px 28px;
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    max-width: 680px;
   }
 
-  .step:last-child {
-    border-right: 0;
+  .pasos__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  .step__n {
+  .paso {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .paso__num {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: var(--fs-md);
-    color: var(--bg);
-    background: linear-gradient(135deg, var(--violet), var(--violet-light));
-    width: 28px;
-    height: 28px;
-    border-radius: var(--r-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    margin-top: 1px;
+    font-size: 36px;
+    color: var(--violet-light);
   }
 
-  .step__title {
+  .paso__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: var(--fs-base);
-    margin-bottom: 4px;
+    font-size: var(--fs-xl);
+    margin: 0;
   }
 
-  .step__desc {
+  .paso__desc {
     font-size: var(--fs-md);
-    line-height: 1.5;
-    color: var(--text-muted);
-    text-wrap: pretty;
+    line-height: 1.55;
+    color: var(--text-dim);
+    margin: 0;
   }
 
   @media (max-width: 860px) {
-    .steps {
+    .pasos__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pasos {
+      padding: 72px 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .pasos__grid {
       grid-template-columns: 1fr;
-    }
-
-    .step {
-      border-right: 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    .step:last-child {
-      border-bottom: 0;
     }
   }
 </style>

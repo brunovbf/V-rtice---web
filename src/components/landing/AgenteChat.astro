@@ -1,0 +1,278 @@
+---
+import Check from '../icons/Check.astro';
+
+const beneficios = [
+  'Responde en segundos, también de noche y en feriados',
+  'Usa la información real de tu negocio',
+  'Te deriva los casos urgentes o especiales',
+];
+---
+
+<section id="probalo" class="agente">
+  <div class="agente__inner container">
+    <div class="agente__copy">
+      <p class="kicker">Agente de WhatsApp con IA</p>
+      <h2 class="t-h2">Tu WhatsApp responde solo, a cualquier hora</h2>
+      <p class="t-lead">
+        Contesta horarios, precios y disponibilidad, toma turnos y te pasa la conversación
+        cuando hace falta una persona. Tocá una pregunta del chat para ver cómo responde.
+      </p>
+      <ul class="agente__benefits">
+        {
+          beneficios.map((b) => (
+            <li>
+              <span class="agente__benefit-check">
+                <Check size={16} color="#9A93E8" />
+              </span>
+              {b}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="agente__chat" data-chat>
+      <div class="agente__chat-head">
+        <span class="agente__chat-avatar" aria-hidden="true">P</span>
+        <div>
+          <p class="agente__chat-name">Veterinaria Patitas</p>
+          <p class="agente__chat-status">Asistente · responde al instante</p>
+        </div>
+      </div>
+
+      <div class="agente__messages" data-chat-messages aria-live="polite"></div>
+
+      <div class="agente__replies" data-chat-replies></div>
+    </div>
+  </div>
+</section>
+
+{/* is:global porque burbujas y respuestas las crea el script y no llevan el
+    atributo de scope de Astro. Todo esta prefijado con .agente. */}
+<style is:global>
+  .agente {
+    padding: 96px 0;
+  }
+
+  .agente__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .agente__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .agente__benefits {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: var(--fs-md);
+    color: var(--text-dim);
+  }
+
+  .agente__benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .agente__benefit-check {
+    display: inline-flex;
+    margin-top: 2px;
+  }
+
+  /* ── Chat (paleta WhatsApp, a proposito distinta del violeta) ── */
+  .agente__chat {
+    background: #0f1a17;
+    border: 1px solid #23332d;
+    border-radius: var(--r-block);
+    overflow: hidden;
+    max-width: 460px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .agente__chat-head {
+    background: #1a2a24;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .agente__chat-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-pill);
+    background: #f2b680;
+    color: #3a2410;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    flex: none;
+  }
+
+  .agente__chat-name {
+    font-weight: 600;
+    font-size: var(--fs-md);
+    color: #eaf5ef;
+  }
+
+  .agente__chat-status {
+    font-size: var(--fs-xs);
+    color: #9bc9b0;
+  }
+
+  .agente__messages {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 300px;
+  }
+
+  .agente__msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+
+  .agente__msg--bot {
+    align-self: flex-start;
+    background: #1e2e28;
+    color: #eaf5ef;
+    border-radius: 4px 14px 14px 14px;
+  }
+
+  .agente__msg--user {
+    align-self: flex-end;
+    background: #2f6b4f;
+    color: #f2fbf6;
+    border-radius: 14px 4px 14px 14px;
+  }
+
+  .agente__replies {
+    border-top: 1px solid #23332d;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .agente__reply {
+    background: transparent;
+    border: 1px solid #3e6b56;
+    color: #cfebdc;
+    border-radius: var(--r-pill);
+    padding: 10px 14px;
+    font: inherit;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    min-height: 44px;
+    transition: background var(--t);
+  }
+
+  .agente__reply:hover {
+    background: rgba(62, 107, 86, 0.35);
+  }
+
+  @media (max-width: 1024px) {
+    .agente__inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .agente {
+      padding: 72px 0;
+    }
+  }
+</style>
+
+<script>
+  interface Mensaje {
+    autor: 'bot' | 'user';
+    texto: string;
+  }
+
+  const GUION: { q: string; a: string }[] = [
+    {
+      q: '¿Qué horario tienen?',
+      a: 'Atendemos de lunes a viernes de 9 a 19 y los sábados de 9 a 13. ¿Querés que te reserve un turno?',
+    },
+    {
+      q: 'Quiero un turno para vacunar',
+      a: 'Perfecto. Mañana tengo lugar a las 10:30 o a las 15:00. ¿Cuál te queda mejor? Te mando un recordatorio el día antes.',
+    },
+    {
+      q: 'Es una urgencia',
+      a: 'Te paso ya con la veterinaria de guardia: en un momento te escribe. Si es grave, no esperes y vení directo a la clínica.',
+    },
+  ];
+  const INICIAL = '¡Hola! Soy el asistente de Veterinaria Patitas. ¿En qué te puedo ayudar?';
+
+  function initChat(root: HTMLElement): void {
+    const messagesEl = root.querySelector<HTMLElement>('[data-chat-messages]');
+    const repliesEl = root.querySelector<HTMLElement>('[data-chat-replies]');
+    if (!messagesEl || !repliesEl) return;
+
+    let paso = 0;
+
+    function burbuja(m: Mensaje) {
+      const div = document.createElement('div');
+      div.className = `agente__msg agente__msg--${m.autor}`;
+      div.textContent = m.texto;
+      messagesEl!.appendChild(div);
+    }
+
+    function pintarReplies() {
+      repliesEl!.innerHTML = '';
+      if (paso < GUION.length) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'agente__reply';
+        b.textContent = GUION[paso].q;
+        b.addEventListener('click', () => {
+          const actual = GUION[paso];
+          burbuja({ autor: 'user', texto: actual.q });
+          burbuja({ autor: 'bot', texto: actual.a });
+          paso += 1;
+          pintarReplies();
+          // El boton anterior se reemplazo: el foco pasa al nuevo.
+          repliesEl!.querySelector('button')?.focus({ preventScroll: true });
+        });
+        repliesEl!.appendChild(b);
+      } else {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'agente__reply';
+        b.textContent = 'Reiniciar chat';
+        b.addEventListener('click', () => {
+          reiniciar();
+          repliesEl!.querySelector('button')?.focus({ preventScroll: true });
+        });
+        repliesEl!.appendChild(b);
+      }
+    }
+
+    function reiniciar() {
+      paso = 0;
+      messagesEl!.innerHTML = '';
+      burbuja({ autor: 'bot', texto: INICIAL });
+      pintarReplies();
+    }
+
+    reiniciar();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-chat]').forEach(initChat);
+</script>
