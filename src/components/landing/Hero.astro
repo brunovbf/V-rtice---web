@@ -9,15 +9,15 @@ import { trust } from '../../data/landing';
 <section id="inicio" class="hero">
   <div class="hero__inner container">
     <div class="hero__copy">
-      <span class="hero__pill">Precio de lanzamiento · cupos limitados</span>
+      <span class="hero__pill">Precio de lanzamiento</span>
 
       <h1 class="t-h1 hero__title">
         Que tu negocio se vea profesional y <span class="accent">funcione mejor</span>
       </h1>
 
       <p class="t-lead hero__sub">
-        Sitios web, turnos online y atención automática por WhatsApp para comercios y
-        profesionales de Uruguay. Precio fijo y entrega en 7 días.
+        Sitios web para comercios y profesionales de Uruguay, con precio fijo y entrega en 7 días
+        hábiles. Próximamente, también turnos online y respuestas automáticas por WhatsApp.
       </p>
 
       <div class="hero__cta">
@@ -119,6 +119,18 @@ import { trust } from '../../data/landing';
     }
     .hero {
       padding: 48px 0 56px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding: 32px 0 44px;
+    }
+    .hero__inner {
+      gap: 34px;
+    }
+    .hero__copy {
+      gap: 20px;
     }
   }
 </style>

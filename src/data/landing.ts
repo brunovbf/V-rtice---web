@@ -1,7 +1,7 @@
 /** Textos sueltos de la landing: promesas, rubros, pasos, sobre mi, testimonios. */
 
 export const trust = [
-  'Entrega en ~7 días',
+  'Entrega en 7 días hábiles',
   'Precio fijo, sin sorpresas',
   'El sitio es tuyo',
 ];
@@ -17,10 +17,10 @@ export const rubros = [
 ];
 
 export const pasos = [
-  { n: '01', title: 'Charlamos', desc: 'Por WhatsApp, gratis y sin compromiso. Entiendo qué necesitás resolver.' },
-  { n: '02', title: 'Propuesta', desc: 'Precio fijo, tiempos claros y qué vas a recibir, por escrito.' },
-  { n: '03', title: 'Publicamos', desc: 'Revisás, ajustamos y tu sitio sale online en unos 7 días.' },
-  { n: '04', title: 'Soporte', desc: 'Te capacito para usarlo y sigo disponible después de la entrega.' },
+  { title: 'Charlamos', desc: 'Por WhatsApp, gratis y sin compromiso. Entiendo qué necesitás resolver.' },
+  { title: 'Propuesta', desc: 'Precio fijo, tiempos claros y qué vas a recibir, por escrito.' },
+  { title: 'Publicamos', desc: 'Revisás, ajustamos y tu sitio sale online en 7 días hábiles.' },
+  { title: 'Soporte', desc: 'Te capacito para usarlo y sigo disponible después de la entrega.' },
 ];
 
 export const sobreMi = [
@@ -36,11 +36,11 @@ export const faqs = [
   },
   {
     q: '¿Cuánto demora?',
-    a: 'Una landing está lista en unos 7 días hábiles desde que tengo tus textos y fotos.',
+    a: 'Una landing está lista en 7 días hábiles desde que tengo tus textos y fotos.',
   },
   {
     q: '¿Tengo que pagar todos los meses?',
-    a: 'No para la web: es pago único. El mantenimiento es opcional y sin permanencia. El agente de WhatsApp y el Turnero sí tienen una cuota mensual, porque funcionan todo el tiempo.',
+    a: 'No para la web: es pago único. El mantenimiento es opcional y sin permanencia. El Turnero y el agente de WhatsApp, que salen próximamente, van a tener una cuota mensual porque funcionan todo el tiempo.',
   },
   {
     q: '¿Trabajás solo en Melo?',
@@ -91,9 +91,9 @@ export const testimonios = [
 /** Opciones del select del formulario de contacto. */
 export const necesidades = [
   'Una landing (pago único)',
-  'Turnero online',
-  'Agente de WhatsApp',
-  'Combo agente + turnero',
+  'Turnero online (próximamente)',
+  'Agente de WhatsApp (próximamente)',
+  'Combo agente + turnero (próximamente)',
   'Un pack de planillas Excel',
   'No estoy seguro, quiero asesoría',
 ];

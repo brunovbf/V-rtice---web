@@ -61,6 +61,8 @@ const waGeneral = wa('Hola Patitas, quiero hacer una consulta');
       </nav>
     </header>
 
+    <main>
+
     <!-- HERO -->
     <section class="hero-wrap">
       <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
@@ -327,6 +329,8 @@ const waGeneral = wa('Hola Patitas, quiero hacer una consulta');
     </div>
 
     <!-- FOOTER -->
+    </main>
+
     <footer class="dark">
       <div class="pad g-foot">
         <div>
@@ -363,7 +367,7 @@ const waGeneral = wa('Hola Patitas, quiero hacer una consulta');
       </div>
       <div class="pad foot__legal">
         <span>© 2026 Patitas — Clínica Veterinaria · Melo, Uruguay</span>
-        <VerticeSeal color="#E8814F" textColor="rgba(253,248,243,.55)" />
+        <VerticeSeal color="#E8814F" textColor="rgba(253,248,243,.65)" />
       </div>
     </footer>
   </div>
@@ -377,10 +381,12 @@ const waGeneral = wa('Hola Patitas, quiero hacer una consulta');
     --ink: #2a211c;
     --ink-soft: #3d322b;
     --muted: #6b5b51;
-    --faint: #8a7a6f;
+    --faint: #7d6e63;
     --terra: #d9663f;
     --terra-light: #e8814f;
     --terra-dark: #c4562f;
+    /* Fondo de botones: con texto claro necesita ser mas oscuro que --terra (AA). */
+    --terra-btn: #bb4f29;
     --teal: #2f7f72;
     --teal-dark: #245f55;
     --gold: #e8a63f;
@@ -481,7 +487,7 @@ const waGeneral = wa('Hola Patitas, quiero hacer una consulta');
   }
 
   .btn--primary {
-    background: var(--terra);
+    background: var(--terra-btn);
     color: #fff6ef;
     padding: 17px 32px;
     font-size: 16.5px;
@@ -597,7 +603,7 @@ const waGeneral = wa('Hola Patitas, quiero hacer una consulta');
   }
 
   .nav__cta {
-    background: var(--terra);
+    background: var(--terra-btn);
     color: #fff6ef;
     padding: 12px 22px;
     border-radius: 100px;
@@ -1232,7 +1238,7 @@ const waGeneral = wa('Hola Patitas, quiero hacer una consulta');
     gap: 18px;
     flex-wrap: wrap;
     font-size: 13.5px;
-    color: rgba(253, 248, 243, 0.45);
+    color: rgba(253, 248, 243, 0.6);
   }
 
   /* ---------- Breakpoints propios: 1024 / 720 / 520 ---------- */
@@ -1262,7 +1268,9 @@ const waGeneral = wa('Hola Patitas, quiero hacer una consulta');
     }
 
     .hero__photo :global(.hero__img) {
-      aspect-ratio: 4/3;
+      aspect-ratio: 1;
+      /* La cara del perro esta arriba: centrado quedaba cortada. */
+      object-position: top;
     }
 
     .hero__pill {

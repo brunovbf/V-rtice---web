@@ -1,5 +1,7 @@
 ---
 import Check from '../icons/Check.astro';
+import { wa } from '../../config/site';
+import { PROXIMAMENTE } from '../../data/precios';
 
 const beneficios = [
   'Responde en segundos, también de noche y en feriados',
@@ -11,11 +13,10 @@ const beneficios = [
 <section id="probalo" class="agente">
   <div class="agente__inner container">
     <div class="agente__copy">
-      <p class="kicker">Agente de WhatsApp con IA</p>
-      <h2 class="t-h2">Tu WhatsApp responde solo, a cualquier hora</h2>
+      <h2 class="t-h2">Un WhatsApp que responde solo, a cualquier hora</h2>
       <p class="t-lead">
-        Contesta horarios, precios y disponibilidad, toma turnos y te pasa la conversación
-        cuando hace falta una persona. Tocá una pregunta del chat para ver cómo responde.
+        El agente con IA va a contestar horarios, precios y disponibilidad, tomar turnos y pasarte
+        la conversación cuando haga falta una persona. Probá la demo: tocá la pregunta del chat.
       </p>
       <ul class="agente__benefits">
         {
@@ -29,6 +30,12 @@ const beneficios = [
           ))
         }
       </ul>
+      <p class="agente__pronto">
+        <span class="agente__tag">{PROXIMAMENTE}</span>
+        <a href={wa('Hola Bruno, avisame cuando esté disponible el agente de WhatsApp')}>
+          Avisame cuando esté disponible
+        </a>
+      </p>
     </div>
 
     <div class="agente__chat" data-chat>
@@ -36,7 +43,7 @@ const beneficios = [
         <span class="agente__chat-avatar" aria-hidden="true">P</span>
         <div>
           <p class="agente__chat-name">Veterinaria Patitas</p>
-          <p class="agente__chat-status">Asistente · responde al instante</p>
+          <p class="agente__chat-status">Demo con respuestas de ejemplo</p>
         </div>
       </div>
 
@@ -86,7 +93,35 @@ const beneficios = [
 
   .agente__benefit-check {
     display: inline-flex;
+    flex: none;
     margin-top: 2px;
+  }
+
+  .agente__pronto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+  }
+
+  .agente__tag {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--lavender);
+    background: var(--violet-fill);
+    border-radius: var(--r-pill);
+    padding: 5px 12px;
+  }
+
+  .agente__pronto a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--violet);
+    text-underline-offset: 5px;
   }
 
   /* ── Chat (paleta WhatsApp, a proposito distinta del violeta) ── */
@@ -138,7 +173,8 @@ const beneficios = [
     display: flex;
     flex-direction: column;
     gap: 10px;
-    min-height: 300px;
+    /* Alto de la charla inicial (saludo + una pregunta respondida). */
+    min-height: 250px;
   }
 
   .agente__msg {
@@ -193,7 +229,16 @@ const beneficios = [
       gap: 40px;
     }
     .agente {
-      padding: 72px 0;
+      padding: 64px 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .agente {
+      padding: 56px 0;
+    }
+    .agente__inner {
+      gap: 28px;
     }
   }
 </style>
@@ -268,6 +313,10 @@ const beneficios = [
       paso = 0;
       messagesEl!.innerHTML = '';
       burbuja({ autor: 'bot', texto: INICIAL });
+      // La primera pregunta ya aparece respondida: el chat nunca se ve vacio.
+      burbuja({ autor: 'user', texto: GUION[0].q });
+      burbuja({ autor: 'bot', texto: GUION[0].a });
+      paso = 1;
       pintarReplies();
     }
 

@@ -32,9 +32,6 @@ import { faqs } from '../../data/landing';
 
 <style>
   .faq {
-    background: var(--surface-alt);
-    border-top: 1px solid var(--border-soft);
-    border-bottom: 1px solid var(--border-soft);
     padding: 96px 0;
   }
 
@@ -134,7 +131,26 @@ import { faqs } from '../../data/landing';
 
   @media (max-width: 860px) {
     .faq {
-      padding: 72px 0;
+      padding: 64px 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .faq {
+      padding: 56px 0;
+    }
+    .faq__inner {
+      gap: 22px;
+    }
+    .faq__list {
+      gap: 8px;
+    }
+    .faq__q {
+      font-size: var(--fs-base);
+      padding: 14px 18px;
+    }
+    .faq__a {
+      padding: 0 18px 16px;
     }
   }
 </style>

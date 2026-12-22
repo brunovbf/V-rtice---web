@@ -20,10 +20,10 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
       <span class="nav__wordmark">Vértice</span>
     </a>
 
-    {/* El orden sigue el de la pagina: Probalo → Demos → Precios → Sobre mi → FAQ. */}
+    {/* El orden sigue el de la pagina: Demos → Probalo → Precios → Sobre mi → FAQ. */}
     <nav class="nav__links" aria-label="Navegación principal">
-      <a href="#probalo">Probalo</a>
       <a href="#demos">Demos</a>
+      <a href="#probalo">Probalo</a>
       <a href="#precios">Precios</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#faq">Preguntas</a>
@@ -67,8 +67,8 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
   </div>
 
   <nav class="menu__links" aria-label="Menú">
-    <a href="#probalo"><Chevron size={14} />Probalo</a>
     <a href="#demos"><Chevron size={14} />Demos</a>
+    <a href="#probalo"><Chevron size={14} />Probalo</a>
     <a href="#precios"><Chevron size={14} />Precios</a>
     <a href="#sobre-mi"><Chevron size={14} />Sobre mí</a>
     <a href="#faq"><Chevron size={14} />Preguntas</a>
@@ -82,7 +82,7 @@ const waLink = wa('Hola Bruno, quiero saber más sobre Vértice');
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(13, 11, 26, 0.92);
+    background: var(--bg);
     border-bottom: 1px solid var(--border-soft);
   }
 

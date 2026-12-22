@@ -8,106 +8,89 @@
  * ─────────────────────────────────────────────────────────────────
  */
 
-/** Web: pago unico. */
+/**
+ * Etiqueta del Turnero, el Agente y el combo mientras no se puedan contratar.
+ *
+ * Cuando esten listos: buscar "Próximamente" y "Avisame" en src/ y revisar
+ * tambien los textos del hero, del chat, de las FAQ y del footer.
+ */
+export const PROXIMAMENTE = 'Próximamente';
+
+/** Web: pago unico. Es lo que se puede contratar hoy. */
 export const landing = {
-  eyebrow: 'Tu web · pago único',
   nombre: 'Landing profesional',
-  desc: 'Diseño personalizado, optimizada para celular, botón directo a WhatsApp, dominio incluido el primer año y entrega en 7 días hábiles. El sitio es tuyo.',
-  extra: 'Mantenimiento opcional: USD 20/mes, sin permanencia · Sitio institucional: USD 300',
+  desc: 'Diseño a medida para tu negocio, lista en 7 días hábiles.',
   usd: 'USD 180',
   unidad: 'pago único · ~$7.200',
+  features: [
+    'Optimizada para celular',
+    'Botón directo a tu WhatsApp',
+    'Dominio incluido el primer año',
+    'El sitio es tuyo',
+  ],
+  extra: 'Sitio institucional: USD 300. Mantenimiento opcional: USD 20/mes, sin permanencia.',
   cta: 'Quiero mi landing',
   waMsg: 'Hola Bruno, quiero mi landing',
+};
+
+/** Combo destacado: agente + turnero. */
+export const combo = {
+  nombre: 'Combo Agente + Turnero',
+  desc: 'El agente va a contestar por WhatsApp y a reservar directo en tu agenda, a cualquier hora.',
+  cta: 'Avisame cuando esté',
+  waMsg: 'Hola Bruno, avisame cuando esté disponible el Combo Agente + Turnero',
+  variantes: [
+    { nombre: '1 profesional', usd: 'USD 59', aprox: '/mes · ~$2.360' },
+    { nombre: 'Hasta 4 profesionales', usd: 'USD 75', aprox: '/mes · ~$3.000' },
+  ],
 };
 
 export interface Plan {
   id: string;
   nombre: string;
-  subtitulo: string;
   usd: string;
   aprox: string;
-  features: string[];
-  cta: string;
+  detalle: string;
   waMsg: string;
 }
 
-/** Suscripciones: turnos y atencion automatica. */
+/** Los mismos servicios por separado. */
 export const suscripciones: Plan[] = [
   {
     id: 'turnero-esencial',
     nombre: 'Turnero Esencial',
-    subtitulo: 'Para quien atiende solo.',
     usd: 'USD 20',
     aprox: '/mes · ~$800',
-    features: [
-      '1 profesional',
-      'Reservas ilimitadas, sin llamar',
-      'Panel para mover y cancelar turnos',
-      '150 recordatorios por WhatsApp al mes',
-    ],
-    cta: 'Quiero el Turnero',
-    waMsg: 'Hola Bruno, me interesa el Turnero Esencial',
+    detalle:
+      'Para quien atiende solo. Reservas ilimitadas, panel para mover y cancelar turnos y 150 recordatorios por WhatsApp al mes.',
+    waMsg: 'Hola Bruno, avisame cuando esté disponible el Turnero Esencial',
   },
   {
     id: 'turnero-equipo',
     nombre: 'Turnero Equipo',
-    subtitulo: 'Para barberías, consultorios y clínicas.',
     usd: 'USD 35',
     aprox: '/mes · ~$1.400',
-    features: [
-      'Hasta 4 profesionales',
-      'El cliente elige con quién atenderse',
-      'Agenda separada por profesional',
-      '400 recordatorios por WhatsApp al mes',
-    ],
-    cta: 'Quiero el Turnero Equipo',
-    waMsg: 'Hola Bruno, me interesa el Turnero Equipo',
+    detalle:
+      'Hasta 4 profesionales, cada uno con su agenda. El cliente elige con quién atenderse. 400 recordatorios por WhatsApp al mes.',
+    waMsg: 'Hola Bruno, avisame cuando esté disponible el Turnero Equipo',
   },
   {
     id: 'agente-whatsapp',
     nombre: 'Agente de WhatsApp',
-    subtitulo: 'Tu WhatsApp responde solo, 24 h.',
     usd: 'USD 45',
     aprox: '/mes · ~$1.800',
-    features: [
-      'Responde horarios, precios y ubicación',
-      'Usa la información real de tu negocio',
-      'Manda el link para reservar',
-      'Te deriva lo que necesita una persona',
-    ],
-    cta: 'Quiero el agente',
-    waMsg: 'Hola Bruno, me interesa el agente de WhatsApp',
+    detalle:
+      'Responde horarios, precios y ubicación con la información de tu negocio, y te deriva lo que necesita una persona.',
+    waMsg: 'Hola Bruno, avisame cuando esté disponible el agente de WhatsApp',
   },
 ];
 
-/** Combo destacado: agente + turnero. */
-export const combo = {
-  badge: 'Mejor precio · Recomendado',
-  nombre: 'Combo Agente + Turnero',
-  desc: 'El agente contesta por WhatsApp y reserva directo en tu agenda. Tus clientes sacan turno a cualquier hora sin que vos toques el celular.',
-  cta: 'Quiero el combo',
-  waMsg: 'Hola Bruno, me interesa el Combo Agente + Turnero',
-  variantes: [
-    {
-      nombre: 'Agente + Turnero Esencial',
-      detalle: '1 profesional',
-      usd: 'USD 59',
-      aprox: '/mes · ~$2.360',
-    },
-    {
-      nombre: 'Agente + Turnero Equipo',
-      detalle: 'Hasta 4 profesionales',
-      usd: 'USD 75',
-      aprox: '/mes · ~$3.000',
-    },
-  ],
-};
+/** Condiciones de las suscripciones, al pie de la lista. */
+export const condiciones =
+  'Alta sin costo contratando 12 meses. Mes a mes, el alta se paga una sola vez: USD 50 el Turnero o USD 100 el agente. Con pago anual, 2 meses de regalo.';
 
-/** Condiciones al pie de la seccion de precios. */
-export const condiciones = [
-  { destacado: true, texto: 'Arrancás sin pagar el alta' },
-  { destacado: false, texto: 'Alta bonificada si te suscribís por 12 meses' },
-  { destacado: false, texto: 'Pago anual: 2 meses de regalo' },
-  { destacado: false, texto: 'Mes a mes: alta única de USD 50 (Turnero) o USD 100 (agente)' },
-  { destacado: false, texto: 'Packs de planillas Excel desde USD 90' },
-];
+export const planillas = {
+  texto: '¿Necesitás ordenar stock, ventas o gastos? También hago planillas de Excel desde USD 90.',
+  cta: 'Consultar por planillas',
+  waMsg: 'Hola Bruno, quiero consultarte por un pack de planillas Excel',
+};

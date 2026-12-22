@@ -19,31 +19,23 @@ import Footer from '../components/landing/Footer.astro';
 import WhatsAppFab from '../components/landing/WhatsAppFab.astro';
 
 import { SITE_NAME, SITE_URL, WHATSAPP_NUMBER } from '../config/site';
-import { landing, suscripciones, combo } from '../data/precios';
+import { landing } from '../data/precios';
 
 const title =
-  'Vértice · Sitios web, turnos online y WhatsApp automático para negocios de Uruguay';
+  'Vértice · Sitios web para comercios y profesionales de Uruguay';
 const description =
-  'Sitios web, turnos online y atención automática por WhatsApp para comercios y profesionales de Uruguay. Precio fijo y entrega en 7 días.';
+  'Sitios web para comercios y profesionales de Uruguay. Precio fijo de USD 180 y entrega en 7 días hábiles. Mirá demos por rubro.';
 
 /*
  * Datos estructurados. Los precios salen de data/precios.ts, asi que no se
  * desactualizan. Cuando Vertice tenga redes, agregar aca `sameAs: [urls]`.
  */
 const monto = (usd: string) => usd.replace(/[^\d.]/g, '');
-const oferta = (name: string, usd: string, mensual: boolean) => ({
+const oferta = (name: string, usd: string) => ({
   '@type': 'Offer',
   itemOffered: { '@type': 'Service', name },
   price: monto(usd),
   priceCurrency: 'USD',
-  ...(mensual && {
-    priceSpecification: {
-      '@type': 'UnitPriceSpecification',
-      price: monto(usd),
-      priceCurrency: 'USD',
-      unitCode: 'MON',
-    },
-  }),
 });
 
 const jsonLd = {
@@ -56,7 +48,7 @@ const jsonLd = {
   image: `${SITE_URL}/og-image.png`,
   logo: `${SITE_URL}/assets/vertice-perfil.png`,
   telephone: `+${WHATSAPP_NUMBER}`,
-  priceRange: 'USD 20 - USD 300',
+  priceRange: 'USD 90 - USD 300',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Melo',
@@ -64,11 +56,8 @@ const jsonLd = {
     addressCountry: 'UY',
   },
   areaServed: { '@type': 'Country', name: 'Uruguay' },
-  makesOffer: [
-    oferta(landing.nombre, landing.usd, false),
-    ...suscripciones.map((p) => oferta(p.nombre, p.usd, true)),
-    ...combo.variantes.map((v) => oferta(v.nombre, v.usd, true)),
-  ],
+  // Solo lo que se puede contratar hoy. El Turnero y el agente se suman cuando salgan.
+  makesOffer: [oferta(landing.nombre, landing.usd)],
 };
 ---
 
@@ -77,8 +66,8 @@ const jsonLd = {
   <main>
     <Hero />
     <RubrosStrip />
-    <AgenteChat />
     <Demos />
+    <AgenteChat />
     <Precios />
     <Pasos />
     <SobreMi />

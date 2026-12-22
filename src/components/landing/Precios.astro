@@ -1,117 +1,122 @@
 ---
+/**
+ * Precios, sobre fondo claro. Jerarquia: lo que se contrata hoy va en un panel
+ * oscuro y solido; lo que esta por salir, en contorno y con su etiqueta.
+ */
 import Check from '../icons/Check.astro';
 import { wa } from '../../config/site';
-import { landing, suscripciones, combo, condiciones } from '../../data/precios';
+import {
+  PROXIMAMENTE,
+  landing,
+  combo,
+  suscripciones,
+  condiciones,
+  planillas,
+} from '../../data/precios';
 ---
 
 <section id="precios" class="precios">
   <div class="precios__inner container">
     <div class="precios__head">
-      <p class="kicker">Precios</p>
       <h2 class="t-h2">Precios claros, sin letra chica</h2>
-      <p class="t-lead">
-        La web se paga una sola vez. Los turnos online y el WhatsApp automático funcionan todo el
-        tiempo, por eso van con una cuota mensual accesible.
+      <p class="t-lead precios__lead">
+        La web se paga una sola vez. Los turnos online y el WhatsApp automático van a tener una
+        cuota mensual, porque funcionan todo el tiempo.
       </p>
     </div>
 
-    <!-- Web: pago unico -->
-    <article class="precios__landing">
-      <div class="precios__landing-copy">
-        <p class="kicker">{landing.eyebrow}</p>
-        <h3 class="precios__landing-title">{landing.nombre}</h3>
-        <p class="precios__landing-desc">{landing.desc}</p>
-        <p class="precios__landing-extra">{landing.extra}</p>
-      </div>
-      <div class="precios__landing-buy">
-        <p class="precios__price">
-          <span class="precios__price-num">{landing.usd}</span>
-          <span class="precios__price-unit">{landing.unidad}</span>
+    <div class="precios__top">
+      <article class="oferta oferta--hoy">
+        <h3 class="oferta__nombre">{landing.nombre}</h3>
+        <p class="oferta__desc">{landing.desc}</p>
+        <p class="precio precio--xl">
+          <span class="precio__num">{landing.usd}</span>
+          <span class="precio__unidad">{landing.unidad}</span>
         </p>
-        <a class="btn btn--violet btn--wide" href={wa(landing.waMsg)}>{landing.cta}</a>
-      </div>
-    </article>
+        <ul class="oferta__features">
+          {
+            landing.features.map((f) => (
+              <li>
+                <Check size={16} color="#9A93E8" />
+                {f}
+              </li>
+            ))
+          }
+        </ul>
+        <a class="btn btn--violet btn--wide oferta__cta" href={wa(landing.waMsg)}>{landing.cta}</a>
+        <p class="oferta__extra">{landing.extra}</p>
+      </article>
 
-    <!-- Suscripciones -->
-    <div class="precios__subs">
-      <h3 class="precios__subs-title">Suscripciones: turnos y atención automática</h3>
-      <div class="precios__grid">
-        {
-          suscripciones.map((plan) => (
-            <article class="plan">
-              <h4 class="plan__name">{plan.nombre}</h4>
-              <p class="plan__sub">{plan.subtitulo}</p>
-              <p class="precios__price">
-                <span class="precios__price-num">{plan.usd}</span>
-                <span class="precios__price-unit">{plan.aprox}</span>
-              </p>
-              <ul class="plan__features">
-                {plan.features.map((f) => (
-                  <li>
-                    <span class="plan__check">
-                      <Check size={14} color="#9A93E8" />
-                    </span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <a class="btn btn--outline btn--wide plan__cta" href={wa(plan.waMsg)}>
-                {plan.cta}
-              </a>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-
-    <!-- Combo destacado -->
-    <article class="combo">
-      <span class="combo__badge">{combo.badge}</span>
-      <div class="combo__head">
-        <h3 class="combo__title">{combo.nombre}</h3>
-        <p class="combo__desc">{combo.desc}</p>
-      </div>
-      <div class="combo__variants">
-        {
-          combo.variantes.map((v) => (
-            <div class="combo__variant">
+      <article class="oferta oferta--pronto">
+        <span class="pronto">{PROXIMAMENTE}</span>
+        <h3 class="oferta__nombre">{combo.nombre}</h3>
+        <p class="oferta__desc">{combo.desc}</p>
+        <dl class="oferta__variantes">
+          {
+            combo.variantes.map((v) => (
               <div>
-                <p class="combo__variant-name">{v.nombre}</p>
-                <p class="combo__variant-detail">{v.detalle}</p>
+                <dt>{v.nombre}</dt>
+                <dd class="precio">
+                  <span class="precio__num">{v.usd}</span>
+                  <span class="precio__unidad">{v.aprox}</span>
+                </dd>
               </div>
-              <p class="precios__price">
-                <span class="precios__price-num combo__variant-num">{v.usd}</span>
-                <span class="precios__price-unit">{v.aprox}</span>
+            ))
+          }
+        </dl>
+        <a class="btn btn--wide precios__avisame oferta__cta" href={wa(combo.waMsg)}>{combo.cta}</a>
+      </article>
+    </div>
+
+    <div class="planes">
+      <h3 class="planes__titulo">
+        También por separado <span class="pronto">{PROXIMAMENTE}</span>
+      </h3>
+      <ul class="planes__lista">
+        {
+          suscripciones.map((p) => (
+            <li class="plan">
+              <h4 class="plan__nombre">{p.nombre}</h4>
+              <p class="plan__detalle">{p.detalle}</p>
+              <p class="precio plan__precio">
+                <span class="precio__num">{p.usd}</span>
+                <span class="precio__unidad">{p.aprox}</span>
               </p>
-            </div>
+              <a class="plan__cta" href={wa(p.waMsg)} aria-label={`Avisame cuando esté el ${p.nombre}`}>
+                Avisame
+              </a>
+            </li>
           ))
         }
-      </div>
-      <a class="btn btn--violet combo__cta" href={wa(combo.waMsg)}>{combo.cta}</a>
-    </article>
-
-    <!-- Condiciones -->
-    <div class="precios__cond">
-      {
-        condiciones.map((c) => (
-          <span class={c.destacado ? 'precios__cond-item precios__cond-item--strong' : 'precios__cond-item'}>
-            {c.texto}
-          </span>
-        ))
-      }
+      </ul>
+      <p class="planes__cond">{condiciones}</p>
     </div>
+
+    <p class="precios__planillas">
+      {planillas.texto}
+      <a href={wa(planillas.waMsg)}>{planillas.cta}</a>
+    </p>
   </div>
 </section>
 
 <style>
   .precios {
+    /* Lavanda claro: mismo tono de la marca. Contraste sobre este fondo:
+       --tinta 15.5:1, --tinta-2 7.2:1, --tinta-link 6:1. */
+    --papel: #e6e3fb;
+    --tinta: var(--bg);
+    --tinta-2: #4a4468;
+    --tinta-link: #4f46a8;
+    --linea: #c3bdec;
+    background: var(--papel);
+    color: var(--tinta);
     padding: 96px 0;
   }
 
   .precios__inner {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: 44px;
   }
 
   .precios__head {
@@ -121,260 +126,312 @@ import { landing, suscripciones, combo, condiciones } from '../../data/precios';
     max-width: 720px;
   }
 
-  .precios__price {
+  .precios__lead {
+    color: var(--tinta-2);
+  }
+
+  /* ── Precio ── */
+  .precio {
     margin: 0;
     display: flex;
     align-items: baseline;
-    gap: 6px;
+    gap: 7px;
     flex-wrap: wrap;
   }
 
-  .precios__price-num {
+  .precio__num {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 40px;
-    letter-spacing: -1px;
+    font-size: 30px;
+    letter-spacing: -0.02em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
 
-  .precios__price-unit {
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
+  .precio--xl {
+    column-gap: 14px;
   }
 
-  /* ── Landing pago unico ── */
-  .precios__landing {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--r-pack);
-    padding: 28px;
-    display: flex;
-    flex-wrap: wrap;
+  .precio--xl .precio__num {
+    font-size: 68px;
+    letter-spacing: -0.035em;
+  }
+
+  .precio__unidad {
+    font-size: 14px;
+    color: var(--tinta-2);
+  }
+
+  /* ── Etiqueta de estado ── */
+  .pronto {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+    color: var(--tinta);
+    background: #cdc7f5;
+    border-radius: var(--r-pill);
+    padding: 5px 12px;
+  }
+
+  /* ── Dos opciones principales ── */
+  .precios__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 24px;
   }
 
-  .precios__landing-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1 1 420px;
-  }
-
-  .precios__landing-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-2xl);
-    margin: 0;
-  }
-
-  .precios__landing-desc {
-    font-size: var(--fs-md);
-    line-height: 1.6;
-    color: var(--text-dim);
-    margin: 0;
-  }
-
-  .precios__landing-extra {
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .precios__landing-buy {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    align-items: flex-start;
-  }
-
-  .precios__landing .precios__price-num {
-    font-size: 40px;
-  }
-
-  /* ── Suscripciones ── */
-  .precios__subs {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .precios__subs-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-2xl);
-    margin: 0;
-  }
-
-  .precios__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: stretch;
-  }
-
-  .plan {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--r-pack);
-    padding: 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .plan__name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-xl);
-    margin: 0;
-  }
-
-  .plan__sub {
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .plan__features {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    font-size: var(--fs-md);
-    color: var(--text-dim);
-  }
-
-  .plan__features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-  }
-
-  .plan__check {
-    display: inline-flex;
-    margin-top: 3px;
-  }
-
-  .plan__cta {
-    margin-top: auto;
-    justify-content: center;
-    text-align: center;
-  }
-
-  /* ── Combo ── */
-  .combo {
+  .oferta {
     position: relative;
-    background: var(--surface-raised);
-    border: 2px solid var(--violet);
-    border-radius: var(--r-pack);
-    padding: 30px 28px 28px;
-    margin-top: 10px;
     display: flex;
     flex-direction: column;
-    gap: 22px;
-  }
-
-  .combo__badge {
-    position: absolute;
-    top: -14px;
-    left: 28px;
-    background: var(--violet);
-    color: var(--bg);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: var(--r-pill);
-  }
-
-  .combo__head {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .combo__title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-2xl);
-    margin: 0;
-  }
-
-  .combo__desc {
-    font-size: var(--fs-md);
-    line-height: 1.6;
-    color: var(--text-dim);
-    margin: 0;
-  }
-
-  .combo__variants {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .combo__variant {
-    background: var(--surface);
-    border: 1px solid var(--border-max);
-    border-radius: var(--r-mock);
-    padding: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
     gap: 14px;
+    border-radius: var(--r-block);
+    padding: 36px;
   }
 
-  .combo__variant-name {
-    font-weight: 600;
-    font-size: var(--fs-base);
-    margin: 0;
+  .oferta--hoy {
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 18px 30px -22px rgba(38, 28, 104, 0.5);
   }
 
-  .combo__variant-detail {
-    font-size: var(--fs-sm);
-    color: var(--text-muted);
-    margin: 0;
+  .oferta--hoy .precio__unidad,
+  .oferta--hoy .oferta__desc {
+    color: var(--text-soft);
   }
 
-  .combo__variant-num {
-    font-size: 30px;
+  .oferta--pronto {
+    border: 2px solid #a59dea;
   }
 
-  .combo__cta {
+  .oferta--pronto .pronto {
     align-self: flex-start;
   }
 
-  /* ── Condiciones ── */
-  .precios__cond {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    font-size: var(--fs-md);
-    color: var(--text-dim);
-    border: 1px dashed var(--border-max);
-    border-radius: var(--r-inner);
-    padding: 18px 22px;
+  .oferta__nombre {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
 
-  .precios__cond-item--strong {
-    color: var(--text);
+  .oferta__desc {
+    font-size: var(--fs-base);
+    line-height: 1.55;
+    color: var(--tinta-2);
+    max-width: 46ch;
+  }
+
+  .oferta--hoy .precio {
+    margin: 10px 0 6px;
+  }
+
+  .oferta__features {
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    font-size: var(--fs-md);
+  }
+
+  .oferta__features li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .oferta__features :global(svg) {
+    flex: none;
+  }
+
+  .oferta__cta {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  .oferta__extra {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .oferta__variantes {
+    margin: 6px 0 12px;
+  }
+
+  .oferta__variantes > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .oferta__variantes dt {
     font-weight: 600;
+  }
+
+  .precios__avisame {
+    border: 2px solid var(--tinta);
+    color: var(--tinta);
+    padding: 15px 28px;
+    font-size: var(--fs-base);
+  }
+
+  .precios__avisame:hover {
+    background: var(--tinta);
+    color: var(--text);
+  }
+
+  /* ── Planes sueltos: filas, no tarjetas ── */
+  .planes__titulo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-2xl);
+    margin-bottom: 18px;
+  }
+
+  .planes__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .plan {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 210px auto;
+    align-items: center;
+    gap: 28px;
+    padding: 18px 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .plan:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .plan__nombre {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+  }
+
+  .plan__detalle {
+    font-size: var(--fs-md);
+    line-height: 1.5;
+    color: var(--tinta-2);
+  }
+
+  .plan__cta,
+  .precios__planillas a {
+    color: var(--tinta-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .plan__cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .plan__cta:hover,
+  .precios__planillas a:hover {
+    color: var(--tinta);
+  }
+
+  .planes__cond {
+    margin-top: 18px;
+    font-size: var(--fs-md);
+    line-height: 1.6;
+    color: var(--tinta-2);
+    max-width: 75ch;
+  }
+
+  .precios__planillas {
+    font-size: var(--fs-base);
+    line-height: 1.6;
+  }
+
+  .precios__planillas a {
+    display: inline-block;
+    padding: 10px 0;
+  }
+
+  .precios a:focus-visible {
+    outline: 3px solid var(--tinta-link);
+    outline-offset: 3px;
   }
 
   @media (max-width: 1024px) {
     .precios {
-      padding: 72px 0;
+      padding: 64px 0;
     }
-    .precios__grid {
+    .precios__top {
       grid-template-columns: 1fr;
     }
-    .combo__variants {
+    .plan {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 16px;
+      padding: 16px 0 8px;
+    }
+    .plan__precio {
+      order: 1;
+    }
+    .plan__nombre {
+      order: 0;
+    }
+    .plan__detalle {
+      order: 2;
+      grid-column: 1 / -1;
+    }
+    .plan__cta {
+      order: 3;
+    }
+    .plan__precio .precio__num {
+      font-size: var(--fs-xl);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .precios {
+      padding: 56px 0;
+    }
+    .precios__inner {
+      gap: 30px;
+    }
+    .oferta {
+      padding: 26px 22px;
+      border-radius: var(--r-form);
+    }
+    .oferta__nombre {
+      font-size: 24px;
+    }
+    .precio--xl .precio__num {
+      font-size: 58px;
+    }
+    .oferta__features {
       grid-template-columns: 1fr;
+    }
+    .oferta__cta {
+      align-self: stretch;
+    }
+    .precios__planillas a {
+      display: block;
     }
   }
 </style>

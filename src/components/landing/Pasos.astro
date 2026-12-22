@@ -1,97 +1,199 @@
 ---
+/**
+ * Los 4 pasos como una subida que termina en la cima: el chevron del logo.
+ * La linea se dibuja con el scroll (animation-timeline). Donde no hay soporte
+ * se ve entera desde el principio.
+ */
+import Chevron from '../icons/Chevron.astro';
 import { pasos } from '../../data/landing';
 ---
 
 <section class="pasos">
   <div class="pasos__inner container">
-    <div class="pasos__head">
-      <p class="kicker">Cómo trabajamos</p>
-      <h2 class="t-h2">De la charla a tu sitio online en 4 pasos</h2>
-    </div>
+    <h2 class="t-h2 pasos__title">De la charla a tu sitio online en 4 pasos</h2>
 
-    <ol class="pasos__grid">
-      {
-        pasos.map((p) => (
-          <li class="paso">
-            <span class="paso__num">{p.n}</span>
-            <h3 class="paso__title">{p.title}</h3>
-            <p class="paso__desc">{p.desc}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="pasos__subida">
+      <svg class="pasos__linea" viewBox="0 0 76.5 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="0,100 76.5,0" vector-effect="non-scaling-stroke"></polyline>
+      </svg>
+
+      <ol class="pasos__lista">
+        {
+          pasos.map((p, i) => (
+            <li class="paso" style={`--i:${i}`}>
+              <span class:list={['paso__punto', { 'paso__punto--cima': i === pasos.length - 1 }]}>
+                {i === pasos.length - 1 && <Chevron size={26} color="#0D0B1A" width={4} double />}
+              </span>
+              <h3 class="paso__title">{p.title}</h3>
+              <p class="paso__desc">{p.desc}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </div>
 </section>
 
 <style>
   .pasos {
-    background: var(--surface-alt);
-    border-top: 1px solid var(--border-soft);
-    border-bottom: 1px solid var(--border-soft);
     padding: 96px 0;
   }
 
   .pasos__inner {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
+    position: relative;
   }
 
-  .pasos__head {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    max-width: 680px;
+  .pasos__title {
+    max-width: 520px;
   }
 
-  .pasos__grid {
+  /* Escalon entre pasos. El titulo ocupa el hueco que deja la subida a la izquierda. */
+  .pasos__subida {
+    --escalon: 74px;
+    position: relative;
+    margin-top: -36px;
+  }
+
+  /* 76.5% = donde arranca la cuarta columna (4 columnas con 2% de separacion). */
+  .pasos__linea {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    width: 76.5%;
+    height: calc(var(--escalon) * 3);
+    overflow: visible;
+  }
+
+  .pasos__linea polyline {
+    fill: none;
+    stroke: var(--violet);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .pasos__lista {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    column-gap: 2%;
+    align-items: start;
   }
 
   .paso {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    padding-top: calc(var(--escalon) * (3 - var(--i)));
   }
 
-  .paso__num {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 36px;
-    color: var(--violet-light);
+  .paso__punto {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .paso__punto::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--violet);
+  }
+
+  .paso__punto--cima {
+    border-radius: 14px;
+    background: var(--violet);
+  }
+
+  .paso__punto--cima::before {
+    content: none;
   }
 
   .paso__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: var(--fs-xl);
-    margin: 0;
+    font-size: var(--fs-2xl);
+    margin-bottom: 8px;
   }
 
   .paso__desc {
-    font-size: var(--fs-md);
+    font-size: var(--fs-base);
     line-height: 1.55;
     color: var(--text-dim);
-    margin: 0;
+    max-width: 250px;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pasos__subida {
+        view-timeline: --subida block;
+      }
+      .pasos__linea {
+        animation: subir linear both;
+        animation-timeline: --subida;
+        animation-range: entry 40% cover 42%;
+      }
+    }
+  }
+
+  /* Margenes negativos: el recorte no se come el grosor ni la punta de la linea. */
+  @keyframes subir {
+    from {
+      clip-path: inset(-20px 100% -20px -20px);
+    }
+    to {
+      clip-path: inset(-20px -20px -20px -20px);
+    }
+  }
+
+  /* Angosto: recorrido vertical que llega igual a la cima. */
   @media (max-width: 860px) {
-    .pasos__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
     .pasos {
-      padding: 72px 0;
+      padding: 56px 0;
     }
-  }
-
-  @media (max-width: 560px) {
-    .pasos__grid {
+    .pasos__subida {
+      margin-top: 28px;
+    }
+    .pasos__linea {
+      display: none;
+    }
+    .pasos__lista {
       grid-template-columns: 1fr;
+    }
+    .paso {
+      position: relative;
+      padding: 0 0 24px 62px;
+    }
+    .paso:last-child {
+      padding-bottom: 0;
+    }
+    .paso__punto {
+      position: absolute;
+      left: 0;
+      top: -9px;
+      margin: 0;
+      z-index: 1;
+    }
+    .paso:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 22.5px;
+      top: 15px;
+      bottom: -15px;
+      width: 3px;
+      background: var(--violet);
+    }
+    .paso__title {
+      font-size: var(--fs-xl);
+      margin-bottom: 4px;
+    }
+    .paso__desc {
+      font-size: var(--fs-md);
+      max-width: none;
     }
   }
 </style>

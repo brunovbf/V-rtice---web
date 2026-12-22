@@ -16,13 +16,12 @@
 <div class="turnero" data-turnero>
   <div class="turnero__head">
     <div>
-      <p class="turnero__eyebrow">Probalo acá · Turnero</p>
       <p class="turnero__title">Reservá un turno de prueba</p>
     </div>
-    <span class="turnero__live">En vivo</span>
+    <span class="turnero__live">Próximamente</span>
   </div>
 
-  <p class="turnero__hint">Así reservan tus clientes, sin llamarte. Ejemplo: consultorio dental.</p>
+  <p class="turnero__hint">Demo del Turnero con datos de ejemplo. Así van a reservar tus clientes, sin llamarte.</p>
 
   <!-- Vista de reserva -->
   <div class="turnero__form" data-turnero-form>
@@ -73,27 +72,18 @@
     gap: 12px;
   }
 
-  .turnero__eyebrow {
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--violet-light);
-  }
-
   .turnero__title {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: var(--fs-xl);
-    margin-top: 4px;
   }
 
   .turnero__live {
     flex: none;
     font-size: var(--fs-xs);
     font-weight: 700;
-    color: var(--bg);
-    background: var(--green-live);
+    color: var(--lavender);
+    background: var(--violet-fill);
     border-radius: var(--r-pill);
     padding: 4px 10px;
   }
@@ -400,8 +390,8 @@
       const d = dias[diaSel];
       const hora = HORARIOS[horaSel];
       summaryEl.textContent =
-        `Turno el ${d.label.toLowerCase()} ${d.num} a las ${hora}. El cliente recibe un ` +
-        'recordatorio por WhatsApp el día anterior y vos lo ves en tu agenda.';
+        `Turno el ${d.label.toLowerCase()} ${d.num} a las ${hora}. El cliente va a recibir un ` +
+        'recordatorio por WhatsApp el día anterior y vos lo vas a ver en tu agenda.';
       formView.hidden = true;
       doneView.hidden = false;
       doneView.focus();

@@ -5,7 +5,8 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://vertice-uy.netlify.app',
-  integrations: [sitemap()],
+  // Las demos llevan noindex: no van al sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/demos/') })],
   build: {
     // Netlify sirve /demos/veterinaria sin barra final
     format: 'directory',

@@ -7,15 +7,15 @@ import { necesidades } from '../../data/landing';
 <section id="contacto" class="contact">
   <div class="contact__inner container">
     <div class="contact__copy">
-      <p class="kicker">Hablemos</p>
       <h2 class="t-h2">Contame qué necesitás y te paso un presupuesto</h2>
       <p class="t-lead">
         Te respondo el mismo día con una idea concreta para tu negocio. Sin compromiso y con precio
         fijo cerrado.
       </p>
-      <a class="btn btn--violet contact__direct" href={wa('Hola Bruno, quiero un presupuesto')}>
-        Escribime al {WHATSAPP_DISPLAY}
-      </a>
+      <p class="contact__direct">
+        ¿Preferís escribir directo?
+        <a href={wa('Hola Bruno, quiero un presupuesto')}>WhatsApp {WHATSAPP_DISPLAY}</a>
+      </p>
     </div>
 
     <div class="contact__card">
@@ -98,8 +98,16 @@ import { necesidades } from '../../data/landing';
 </section>
 
 <style>
+  /* Cierre en violeta pleno. Todo el texto va en --bg: es lo unico que llega
+     a AA sobre #7F77DD (5.2:1). */
   .contact {
+    background: var(--violet);
+    color: var(--bg);
     padding: 96px 0;
+  }
+
+  .contact__copy .t-lead {
+    color: var(--bg);
   }
 
   .contact__inner {
@@ -116,14 +124,35 @@ import { necesidades } from '../../data/landing';
   }
 
   .contact__direct {
-    align-self: flex-start;
+    font-size: var(--fs-lg);
+  }
+
+  .contact__direct a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  .contact__direct a:hover {
+    color: var(--bg);
+    text-decoration-thickness: 3px;
+  }
+
+  .contact__direct a:focus-visible {
+    outline: 3px solid var(--bg);
+    outline-offset: 3px;
   }
 
   .contact__card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--r-pack);
-    padding: 28px;
+    background: var(--bg);
+    color: var(--text);
+    border-radius: var(--r-block);
+    padding: 32px;
+    box-shadow: 0 34px 60px -30px rgba(13, 11, 26, 0.7);
   }
 
   .contact__form {
@@ -162,7 +191,7 @@ import { necesidades } from '../../data/landing';
     width: 100%;
     min-height: 48px;
     padding: 13px 14px;
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border-max);
     border-radius: 10px;
     color: var(--text);
@@ -277,7 +306,7 @@ import { necesidades } from '../../data/landing';
 
   @media (max-width: 1024px) {
     .contact {
-      padding: 72px 0;
+      padding: 64px 0;
     }
     .contact__inner {
       grid-template-columns: 1fr;
@@ -286,12 +315,12 @@ import { necesidades } from '../../data/landing';
   }
 
   @media (max-width: 560px) {
+    .contact {
+      padding: 56px 0;
+    }
     .contact__card {
       padding: 22px;
-    }
-    .contact__direct {
-      align-self: stretch;
-      justify-content: center;
+      border-radius: var(--r-form);
     }
   }
 </style>

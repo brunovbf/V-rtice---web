@@ -1,14 +1,13 @@
 ---
-/** Sobre mi: solo texto, sin foto. Titulo a la izquierda, historia a la derecha. */
+/** Sobre mi: solo texto, sin foto. La promesa en grande, la historia al lado. */
 import { sobreMi } from '../../data/landing';
 ---
 
 <section id="sobre-mi" class="sobre">
   <div class="sobre__inner container">
-    <div class="sobre__head">
-      <p class="kicker">Quién está detrás</p>
-      <h2 class="t-h2">Hola, soy Bruno</h2>
-    </div>
+    <h2 class="sobre__frase">
+      Soy Bruno. <span class="accent">Hablás siempre conmigo.</span>
+    </h2>
 
     <div class="sobre__copy">
       <p>
@@ -18,10 +17,10 @@ import { sobreMi } from '../../data/landing';
       </p>
       <p>
         Con Vértice llevo esas herramientas a comercios y profesionales. Cada proyecto lo trabajo
-        yo, de principio a fin: hablás siempre conmigo.
+        yo, de principio a fin.
       </p>
-      <ul class="sobre__chips">
-        {sobreMi.map((c) => <li class="chip">{c}</li>)}
+      <ul class="sobre__datos">
+        {sobreMi.map((c) => <li>{c}</li>)}
       </ul>
     </div>
   </div>
@@ -29,20 +28,29 @@ import { sobreMi } from '../../data/landing';
 
 <style>
   .sobre {
+    background: var(--surface-alt);
+    border-top: 1px solid var(--border-soft);
     padding: 96px 0;
   }
 
   .sobre__inner {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 48px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
   }
 
-  .sobre__head {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .sobre__frase {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 64px;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .sobre__frase .accent {
+    display: block;
   }
 
   .sobre__copy {
@@ -54,24 +62,41 @@ import { sobreMi } from '../../data/landing';
     color: var(--text-soft);
   }
 
-  .sobre__chips {
+  .sobre__datos {
     list-style: none;
     margin: 6px 0 0;
-    padding: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--border-max);
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 14px;
-    line-height: 1.5;
+    flex-direction: column;
+    gap: 4px;
+    font-size: var(--fs-md);
+    color: var(--text);
   }
 
   @media (max-width: 1024px) {
     .sobre {
-      padding: 72px 0;
+      padding: 64px 0;
     }
     .sobre__inner {
       grid-template-columns: 1fr;
       gap: 24px;
+    }
+    .sobre__frase {
+      font-size: 48px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .sobre {
+      padding: 56px 0;
+    }
+    .sobre__frase {
+      font-size: 40px;
+    }
+    .sobre__copy {
+      font-size: var(--fs-base);
+      gap: 14px;
     }
   }
 </style>

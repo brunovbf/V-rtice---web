@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/inter';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Chevron from '../components/icons/Chevron.astro';
+import '../styles/tokens.css';
+import '../styles/landing.css';
+---
+
+<BaseLayout
+  title="Página no encontrada · Vértice"
+  description="Esta página no existe. Volvé al inicio de Vértice."
+  noindex
+>
+  <main class="nf container">
+    <Chevron size={72} color="#7F77DD" width={3} double />
+    <h1 class="t-h1">Esta página no existe</h1>
+    <p class="t-lead">Puede que el link esté mal escrito o que la página haya cambiado de lugar.</p>
+    <div class="nf__links">
+      <a class="btn btn--violet btn--wide" href="/">Volver al inicio</a>
+      <a class="btn btn--outline btn--wide" href="/#demos">Ver las demos</a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .nf {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .nf__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .nf__links {
+      width: 100%;
+    }
+  }
+</style>

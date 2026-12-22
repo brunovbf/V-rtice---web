@@ -1,4 +1,9 @@
 ---
+/**
+ * Demos dentro de celulares. La captura es larga (390x2400) y se desliza sola:
+ * en escritorio al pasar el mouse o enfocar la tarjeta, en pantallas tactiles
+ * acompaña el scroll de la pagina. Sin soporte o con reduced-motion queda quieta.
+ */
 import { Image } from 'astro:assets';
 import { demos } from '../../data/demos';
 ---
@@ -6,7 +11,6 @@ import { demos } from '../../data/demos';
 <section id="demos" class="demos">
   <div class="demos__inner container">
     <div class="demos__head">
-      <p class="kicker">Demos y casos</p>
       <h2 class="t-h2">Mirá cómo puede quedar tu negocio</h2>
       <p class="t-lead">
         Cada demo resuelve un problema concreto del rubro. Abrilas desde el celular: así las van a
@@ -14,23 +18,22 @@ import { demos } from '../../data/demos';
       </p>
     </div>
 
-    <div class="demos__grid">
+    <ul class="demos__grid">
       {
         demos.map((d) => (
-          <article class="demo">
+          <li class="demo">
             <div class="demo__stage" style={`background:${d.panel}`}>
               <div class="demo__phone">
                 <Image
                   src={d.src}
                   alt={d.alt}
-                  widths={[180, 360, 540]}
-                  sizes="176px"
+                  widths={[190, 380, 570]}
+                  sizes="190px"
                   loading="lazy"
                 />
               </div>
             </div>
             <div class="demo__body">
-              <p class="kicker demo__rubro">{d.rubro}</p>
               <h3 class="demo__title">{d.nombre}</h3>
               <p class="demo__text">
                 <strong>Resuelve:</strong> {d.resuelve}
@@ -41,24 +44,26 @@ import { demos } from '../../data/demos';
                 href={d.href}
                 target="_blank"
                 rel="noopener"
-                aria-label={`Ver demo en vivo → ${d.nombre} (se abre en una pestaña nueva)`}
+                aria-label={`Ver demo en vivo: ${d.nombre} (se abre en una pestaña nueva)`}
               >
-                Ver demo en vivo →
+                Ver demo en vivo
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
             </div>
-          </article>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>
 
 <style>
   .demos {
     background: var(--surface-alt);
-    border-top: 1px solid var(--border-soft);
     border-bottom: 1px solid var(--border-soft);
-    padding: 96px 0;
+    padding: 88px 0 96px;
+    /* Con nombre: el carrusel mobile es un scroller propio y taparia al de la pagina. */
+    view-timeline: --demos block;
   }
 
   .demos__inner {
@@ -75,6 +80,9 @@ import { demos } from '../../data/demos';
   }
 
   .demos__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
@@ -96,7 +104,7 @@ import { demos } from '../../data/demos';
   }
 
   .demo__stage {
-    height: 320px;
+    height: 380px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -105,22 +113,21 @@ import { demos } from '../../data/demos';
 
   /* El celular se corta contra el borde de abajo, como en el diseno. */
   .demo__phone {
-    width: 188px;
-    height: 292px;
+    width: 202px;
+    height: 350px;
     border: 6px solid #1b1730;
     border-bottom: none;
-    border-radius: 26px 26px 0 0;
+    border-radius: 28px 28px 0 0;
     overflow: hidden;
     background: #1b1730;
     box-shadow: 0 18px 40px -12px rgba(13, 11, 26, 0.45);
   }
 
   .demo__phone img {
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 20px 20px 0 0;
+    height: auto;
+    border-radius: 22px 22px 0 0;
   }
 
   .demo__body {
@@ -129,10 +136,6 @@ import { demos } from '../../data/demos';
     flex-direction: column;
     gap: 8px;
     padding: 20px 20px 12px;
-  }
-
-  .demo__rubro {
-    font-size: var(--fs-xs);
   }
 
   .demo__title {
@@ -158,6 +161,7 @@ import { demos } from '../../data/demos';
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+    gap: 7px;
     font-weight: 600;
     font-size: var(--fs-md);
     color: var(--lavender);
@@ -170,18 +174,79 @@ import { demos } from '../../data/demos';
     border-radius: inherit;
   }
 
+  .demo:has(.demo__link:focus-visible) {
+    outline: 2px solid var(--lavender);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      .demo__phone img {
+        transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .demo:hover .demo__phone img,
+      .demo:focus-within .demo__phone img {
+        transform: translateY(calc(-100% + 344px));
+        transition: transform 7s cubic-bezier(0.35, 0, 0.25, 1);
+      }
+    }
+
+    @media (hover: none) {
+      @supports (animation-timeline: view()) {
+        .demo__phone img {
+          animation: demo-recorrido linear both;
+          animation-timeline: --demos;
+          animation-range: contain 0% exit 60%;
+        }
+      }
+    }
+  }
+
+  @keyframes demo-recorrido {
+    to {
+      transform: translateY(-46%);
+    }
+  }
+
   @media (max-width: 1024px) {
     .demos {
-      padding: 72px 0;
+      padding: 64px 0;
     }
     .demos__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
+  /* Carrusel: la tarjeta siguiente asoma para que se note que hay mas. */
   @media (max-width: 560px) {
+    .demos {
+      padding: 56px 0;
+    }
+    .demos__inner {
+      gap: 26px;
+    }
     .demos__grid {
-      grid-template-columns: 1fr;
+      display: flex;
+      gap: 14px;
+      margin: 0 -18px;
+      padding: 4px 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 18px;
+      scrollbar-width: none;
+    }
+    .demos__grid::-webkit-scrollbar {
+      display: none;
+    }
+    .demo {
+      flex: 0 0 80%;
+      scroll-snap-align: start;
+    }
+    .demo__stage {
+      height: 340px;
+    }
+    .demo__phone {
+      height: 312px;
     }
   }
 </style>
